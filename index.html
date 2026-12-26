@@ -9,6 +9,7 @@
     <meta property="og:description" content="Every jump brings me closer to you. Guide Dudu across 7 hand-illustrated worlds to reunite with Bubu." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -389,10 +390,10 @@
             if (resUrl.indexOf('/@vite/client') !== -1) {
               window.__diagMark('viteclient', 'fail', 'SCRIPT tag failed: ' + resUrl);
             }
-            if (resUrl.indexOf('/bootstrap-classic-test.js') !== -1) {
+            if (resUrl.indexOf('bootstrap-classic-test.js') !== -1) {
               window.__diagMark('extjs', 'fail', 'Classic script failed: ' + resUrl);
             }
-            if (resUrl.indexOf('/src/main.tsx') !== -1 || resUrl.indexOf('/assets/app.iife.js') !== -1 || resUrl.indexOf('/assets/index-') !== -1) {
+            if (resUrl.indexOf('/src/main.tsx') !== -1 || resUrl.indexOf('assets/app.iife.js') !== -1 || resUrl.indexOf('assets/index-') !== -1) {
               window.__diagMark('entry', 'fail', 'Entry script failed: ' + resUrl);
             }
             return;
@@ -421,16 +422,22 @@
           var isClassicIife = false;
           for (var j = 0; j < scriptSrcs.length; j++) {
             if (scriptSrcs[j].indexOf('/@vite/client') !== -1) isViteDev = true;
-            if (scriptSrcs[j].indexOf('/assets/app.iife.js') !== -1) isClassicIife = true;
+            if (scriptSrcs[j].indexOf('assets/app.iife.js') !== -1) isClassicIife = true;
           }
           info.mode = isViteDev ? 'vite-dev' : isClassicIife ? 'classic-iife-production' : 'production-esm';
 
+          // Resolve current base directory so probes work at both / and /DUDU-BUBU/
+          var basePath = String(window.location.pathname || '/');
+          if (basePath.charAt(basePath.length - 1) !== '/') {
+            basePath = basePath.replace(/\/[^/]*$/, '/');
+          }
+
           // Run classic XHR HTTP probes completely independent of type="module" and React
-          probeClassic('/bootstrap-classic-test.js', 'js');
-          probeClassic('/sprites/animations.json', 'json');
-          probeClassic('/sprites/Dudu.png', 'png');
-          probeClassic('/sprites/Bubu.png', 'png');
-          probeClassic('/sprites/Together.png', 'png');
+          probeClassic(basePath + 'bootstrap-classic-test.js', 'js');
+          probeClassic(basePath + 'sprites/animations.json', 'json');
+          probeClassic(basePath + 'sprites/Dudu.png', 'png');
+          probeClassic(basePath + 'sprites/Bubu.png', 'png');
+          probeClassic(basePath + 'sprites/Together.png', 'png');
 
           if (isViteDev) {
             probeClassic('/@vite/client', 'js');
@@ -442,12 +449,12 @@
             window.__diagMark('viteclient', 'skip', 'Production recovery (no /@vite/client)');
             if (isClassicIife) {
               window.__diagMark('inlinemod', 'skip', 'Classic IIFE mode (no type="module")');
-              probeClassic('/assets/app.iife.js', 'js');
+              probeClassic(basePath + 'assets/app.iife.js', 'js');
             }
             var linkEls = document.querySelectorAll('link[rel="stylesheet"][href]');
             for (var l = 0; l < linkEls.length; l++) {
               var href = linkEls[l].getAttribute('href') || '';
-              if (href.indexOf('/assets/') === 0) {
+              if (href.indexOf('/assets/') !== -1 || href.indexOf('./assets/') === 0) {
                 probeClassic(href, 'css');
               }
             }
@@ -467,7 +474,7 @@
         }, 6000);
       })();
     </script>
-    <script defer src="/bootstrap-classic-test.js"></script>
+    <script defer src="./bootstrap-classic-test.js"></script>
   </head>
   <body data-state="loading">
     <div id="root">

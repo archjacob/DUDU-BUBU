@@ -17,6 +17,16 @@ if (!fs.existsSync(distIndexPath)) {
 
 fs.mkdirSync(distAssetsDir, { recursive: true });
 
+const rawBase =
+  process.env.GITHUB_PAGES === 'true'
+    ? '/DUDU-BUBU/'
+    : process.env.VITE_BASE_PATH || '/';
+const base =
+  rawBase === './' || rawBase === '.'
+    ? './'
+    : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/+$/, '/');
+const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 await esbuild.build({
   entryPoints: [path.join(rootDir, 'src', 'entry-classic.tsx')],
   bundle: true,
@@ -33,8 +43,10 @@ await esbuild.build({
     'import.meta.env.DEV': 'false',
     'import.meta.env.PROD': 'true',
     'import.meta.env.MODE': '"production"',
-    'import.meta.env.BASE_URL': '"/"',
-    'import.meta': '{"env":{"DEV":false,"PROD":true,"MODE":"production","BASE_URL":"/"}}',
+    'import.meta.env.BASE_URL': JSON.stringify(base),
+    'import.meta': JSON.stringify({
+      env: { DEV: false, PROD: true, MODE: 'production', BASE_URL: base },
+    }),
   },
   loader: {
     '.png': 'file',
@@ -65,7 +77,7 @@ const cssFiles = fs
   .filter((name) => name.toLowerCase().endsWith('.css'))
   .sort();
 for (const cssFile of cssFiles) {
-  const href = `/assets/${cssFile}`;
+  const href = `${base}assets/${cssFile}`;
   if (!html.includes(`href="${href}"`)) {
     html = html.replace('</head>', `    <link rel="stylesheet" href="${href}" />\n  </head>`);
   }
@@ -74,8 +86,8 @@ for (const cssFile of cssFiles) {
 // Replace module entry script (and any modulepreload hints) with classic deferred IIFE bundle
 html = html.replace(/<link\s+rel="modulepreload"[^>]*>\s*/gi, '');
 html = html.replace(
-  /<script\b(?=[^>]*\btype="module")[^>]*\bsrc="\/assets\/index-[^"]+\.js"[^>]*><\/script>/gi,
-  '<script defer src="/assets/app.iife.js"></script>'
+  /<script\b(?=[^>]*\btype="module")[^>]*\bsrc="[^"]*assets\/index-[^"]+\.js"[^>]*><\/script>/gi,
+  `<script defer src="${base}assets/app.iife.js"></script>`
 );
 
 // Remove any remaining inline or external <script type="module"> blocks emitted into dist/index.html
@@ -101,18 +113,20 @@ for (const tag of scriptAndLinkTags) {
   }
 }
 
-if (!scriptAndLinkTags.some((t) => /^<script\b[^>]*\bsrc="\/assets\/app\.iife\.js"/i.test(t))) {
-  console.error('[build-classic] Expected classic <script defer src="/assets/app.iife.js"></script> tag was not found in dist/index.html.');
+const expectedScriptRe = new RegExp(`^<script\\b[^>]*\\bsrc="${escapeRegExp(base)}assets\\/app\\.iife\\.js"`, 'i');
+if (!scriptAndLinkTags.some((t) => expectedScriptRe.test(t))) {
+  console.error(`[build-classic] Expected classic <script defer src="${base}assets/app.iife.js"></script> tag was not found in dist/index.html.`);
   process.exit(1);
 }
 
-if (cssFiles.length > 0 && !scriptAndLinkTags.some((t) => /^<link\b[^>]*rel="stylesheet"[^>]*href="\/assets\//i.test(t))) {
-  console.error('[build-classic] Expected compiled stylesheet <link rel="stylesheet" href="/assets/..."> tag was not found in dist/index.html.');
+const expectedCssRe = new RegExp(`^<link\\b[^>]*rel="stylesheet"[^>]*href="${escapeRegExp(base)}assets\\/`, 'i');
+if (cssFiles.length > 0 && !scriptAndLinkTags.some((t) => expectedCssRe.test(t))) {
+  console.error(`[build-classic] Expected compiled stylesheet <link rel="stylesheet" href="${base}assets/..."> tag was not found in dist/index.html.`);
   process.exit(1);
 }
 
 fs.writeFileSync(distIndexPath, html, 'utf8');
 const stat = fs.statSync(outfile);
 console.log(
-  `[build-classic] Wrote dist/assets/app.iife.js (${stat.size} bytes), linked ${cssFiles.length} CSS file(s), and updated dist/index.html (classic IIFE, no type="module").`
+  `[build-classic] Wrote dist/assets/app.iife.js (${stat.size} bytes, base=${base}), linked ${cssFiles.length} CSS file(s), and updated dist/index.html (classic IIFE, no type="module").`
 );
