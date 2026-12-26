@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Dudu &amp; Bubu — A Journey for Love</title>
+    <meta name="description" content="Every jump brings me closer to you. Guide Dudu across 7 hand-illustrated romantic platformer worlds to reunite with Bubu." />
+    <meta property="og:title" content="Dudu &amp; Bubu — A Journey for Love" />
+    <meta property="og:description" content="Every jump brings me closer to you. Guide Dudu across 7 hand-illustrated worlds to reunite with Bubu." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style id="startup-diag-style">
+      html, body { background-color: #0D1736; color: #FFF3DC; margin: 0; height: 100%; }
+      #startup-boot-msg {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 8px;
+        background: #0D1736; color: #FFF3DC;
+        font: 600 14px/1.4 system-ui, -apple-system, sans-serif;
+        text-align: center; padding: 24px;
+      }
+      #startup-diag {
+        position: fixed; right: 10px; bottom: 10px; z-index: 2147483647;
+        width: 340px; max-width: calc(100vw - 20px); max-height: 58vh; overflow: auto;
+        background: rgba(11, 20, 48, 0.96); color: #FFF3DC;
+        border: 2px solid #FFD447; border-radius: 12px;
+        padding: 8px 10px; font: 500 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+        pointer-events: auto;
+      }
+      #startup-diag.diag-expanded {
+        inset: 14px; width: auto; max-width: none; max-height: none;
+        padding: 14px; font-size: 12px;
+      }
+      #startup-diag.diag-hidden { display: none !important; }
+      #startup-diag.diag-min { left: 8px; right: auto; bottom: 8px; width: auto; max-height: none; padding: 3px 8px; opacity: 0.85; font-size: 10px; cursor: pointer; }
+      #startup-diag.diag-min:hover { opacity: 1; }
+      #startup-diag .diag-hdr { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 700; color: #FFD447; margin-bottom: 4px; flex-wrap: wrap; }
+      #startup-diag .diag-actions { display: flex; gap: 4px; align-items: center; }
+      #startup-diag .diag-btn { background: #1E336B; color: #FFF3DC; border: 1px solid #FFD447; border-radius: 6px; padding: 2px 7px; font: 700 10px ui-monospace, monospace; cursor: pointer; }
+      #startup-diag .diag-btn:hover { background: #2B4791; }
+      #startup-diag .diag-row { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,243,220,0.12); padding: 2px 0; }
+      #startup-diag .diag-sub { font-size: 10px; color: #A9BCE8; padding-bottom: 2px; word-break: break-word; }
+      #startup-diag .ok { color: #79D943; font-weight: 700; }
+      #startup-diag .warn { color: #FFD447; font-weight: 700; }
+      #startup-diag .fail { color: #FF6B8B; font-weight: 700; }
+      #startup-diag .pending { color: #9DB2E0; }
+      #startup-diag .skip { color: #8C9BC0; }
+      #startup-diag .diag-sec { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,243,220,0.22); }
+      #startup-diag .diag-sec-title { color: #FFD447; font-weight: 700; margin-bottom: 3px; }
+      #startup-diag .diag-probe { border-top: 1px solid rgba(255,243,220,0.1); padding: 3px 0; font-size: 10px; word-break: break-word; }
+      #startup-diag .diag-err { margin-top: 6px; padding: 6px 8px; background: rgba(217,76,92,0.22); border: 1px solid #FF6B8B; border-radius: 6px; color: #FFD9E0; word-break: break-word; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+      #startup-diag.diag-expanded .diag-err { max-height: 45vh; }
+      #startup-diag .diag-meta { margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(255,243,220,0.18); color: #C7D6FA; word-break: break-word; white-space: pre-wrap; font-size: 10px; }
+    </style>
+    <script>
+      (function () {
+        var stages = [
+          { id: 'html', label: 'HTML loaded', status: 'ok', detail: 'DOM head parsed' },
+          { id: 'inlinejs', label: 'Inline JS executed', status: 'ok', detail: 'Classic script running' },
+          { id: 'inlinemod', label: 'Inline module executed', status: 'pending', detail: 'module check' },
+          { id: 'extjs', label: 'External classic JS', status: 'pending', detail: '/bootstrap-classic-test.js' },
+          { id: 'viteclient', label: 'Vite client (/@vite/client)', status: 'pending', detail: 'mode check' },
+          { id: 'entry', label: 'Entry bundle executed', status: 'pending', detail: 'waiting' },
+          { id: 'reactpkg', label: 'React import', status: 'pending', detail: 'react + react-dom' },
+          { id: 'css', label: 'CSS loaded', status: 'pending', detail: 'Tailwind v4' },
+          { id: 'appimport', label: 'App loaded', status: 'pending', detail: 'App.tsx' },
+          { id: 'react', label: 'React mounted (#root)', status: 'pending', detail: 'createRoot().render' },
+          { id: 'app', label: 'App rendered', status: 'pending', detail: 'App.tsx' },
+          { id: 'engine', label: 'GameEngine (Canvas2D)', status: 'pending', detail: 'No Phaser/WebGL' },
+          { id: 'assets', label: 'Assets loaded', status: 'pending', detail: 'sprites + json' },
+          { id: 'menu', label: 'Main menu rendered', status: 'pending', detail: 'PLAY button' }
+        ];
+        var probes = {};
+        var errors = [];
+        var info = {};
+        var mode = 'compact'; // 'compact' | 'expanded' | 'min'
+        var copyNotice = '';
+        var lastOk = 'Inline JS executed';
+        var startMs = Date.now();
+
+        function testLocalStorage() {
+          try {
+            if (!window.localStorage) return 'unavailable';
+            var k = '__diag_ls_test__';
+            window.localStorage.setItem(k, '1');
+            var v = window.localStorage.getItem(k);
+            window.localStorage.removeItem(k);
+            return v === '1' ? 'OK' : 'read-mismatch';
+          } catch (e) {
+            return 'ERROR: ' + (e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e));
+          }
+        }
+        info.localStorage = testLocalStorage();
+        info.origin = String(window.location.origin);
+        info.pathname = String(window.location.pathname);
+        info.userAgent = navigator.userAgent;
+
+        function esc(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function countStats() {
+          var ok = 0;
+          var active = 0;
+          var fail = errors.length > 0;
+          for (var i = 0; i < stages.length; i++) {
+            if (stages[i].status !== 'skip') active++;
+            if (stages[i].status === 'ok') ok++;
+            if (stages[i].status === 'fail') fail = true;
+          }
+          return { ok: ok, active: active, fail: fail };
+        }
+
+        function buildReportText() {
+          var stats = countStats();
+          var lines = [];
+          lines.push('DUDU & BUBU — STARTUP DIAGNOSTICS (' + stats.ok + '/' + stats.active + ')');
+          lines.push('Last OK: ' + lastOk);
+          lines.push('Elapsed: ' + (Date.now() - startMs) + 'ms');
+          lines.push('');
+          lines.push('=== STAGES ===');
+          for (var i = 0; i < stages.length; i++) {
+            var st = stages[i];
+            lines.push('[' + st.status.toUpperCase() + '] ' + st.label + ' — ' + (st.detail || ''));
+          }
+          lines.push('');
+          lines.push('=== HTTP PROBES ===');
+          var pkList = Object.keys(probes);
+          if (pkList.length === 0) {
+            lines.push('(no probes completed yet)');
+          } else {
+            for (var p = 0; p < pkList.length; p++) {
+              var pk = pkList[p];
+              var pr = probes[pk];
+              lines.push(pk + ' | status=' + pr.status + ' | ct=' + pr.contentType + ' | redirected=' + pr.redirected + ' | url=' + pr.finalUrl);
+              if (!pr.ok && pr.preview) {
+                lines.push('  body: ' + pr.preview);
+              }
+            }
+          }
+          lines.push('');
+          lines.push('=== ENVIRONMENT ===');
+          for (var k in info) {
+            if (Object.prototype.hasOwnProperty.call(info, k)) {
+              lines.push(k + ': ' + info[k]);
+            }
+          }
+          if (errors.length > 0) {
+            lines.push('');
+            lines.push('=== ERRORS (' + errors.length + ') ===');
+            for (var e = 0; e < errors.length; e++) {
+              lines.push(errors[e]);
+              lines.push('---');
+            }
+          }
+          return lines.join('\n');
+        }
+
+        function fallbackCopy(text, done) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            done(ok ? 'Copied!' : 'Select & copy manually');
+          } catch (err) {
+            done('Copy blocked');
+          }
+        }
+
+        function copyDiagnostics() {
+          var text = buildReportText();
+          function done(msg) {
+            copyNotice = msg;
+            render();
+            setTimeout(function () { copyNotice = ''; render(); }, 2500);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              done('Copied!');
+            }).catch(function () {
+              fallbackCopy(text, done);
+            });
+          } else {
+            fallbackCopy(text, done);
+          }
+        }
+
+        function ensureBox() {
+          var box = document.getElementById('startup-diag');
+          if (!box && document.body) {
+            box = document.createElement('div');
+            box.id = 'startup-diag';
+            box.setAttribute('aria-label', 'Startup Diagnostics');
+            box.addEventListener('click', function (ev) {
+              if (mode === 'min') {
+                ev.stopPropagation();
+                mode = 'compact';
+                render();
+                return;
+              }
+              var target = ev.target;
+              if (!target || typeof target.closest !== 'function') return;
+              var btn = target.closest('#diag-copy-btn, #diag-expand-btn, #diag-hide-btn');
+              if (!btn) return;
+              ev.preventDefault();
+              ev.stopPropagation();
+              if (btn.id === 'diag-copy-btn') {
+                copyDiagnostics();
+              } else if (btn.id === 'diag-expand-btn') {
+                mode = mode === 'expanded' ? 'compact' : 'expanded';
+                render();
+              } else if (btn.id === 'diag-hide-btn') {
+                mode = 'min';
+                render();
+              }
+            });
+            document.body.appendChild(box);
+          }
+          return box;
+        }
+
+        function render() {
+          var box = ensureBox();
+          if (!box) return;
+          var stats = countStats();
+          if (!stats.fail) {
+            box.className = 'diag-hidden';
+            box.setAttribute('aria-hidden', 'true');
+            return;
+          }
+          box.removeAttribute('aria-hidden');
+          if (mode === 'min') {
+            var badgeLabel = 'DIAG ' + stats.ok + '/' + stats.active + ' !';
+            box.className = 'diag-min';
+            box.innerHTML = '<span class="fail">' + badgeLabel + '</span>';
+            return;
+          }
+          box.className = mode === 'expanded' ? 'diag-expanded' : '';
+          var html = '<div class="diag-hdr">' +
+            '<span>STARTUP DIAG (' + stats.ok + '/' + stats.active + ')</span>' +
+            '<div class="diag-actions">' +
+            '<button type="button" class="diag-btn" id="diag-copy-btn">' + esc(copyNotice || 'Copy Diagnostics') + '</button>' +
+            '<button type="button" class="diag-btn" id="diag-expand-btn">' + (mode === 'expanded' ? 'Compact' : 'Expand') + '</button>' +
+            '<button type="button" class="diag-btn" id="diag-hide-btn">Hide</button>' +
+            '</div></div>';
+          html += '<div style="margin-bottom:3px;color:#FFE49A">Last OK: <b>' + esc(lastOk) + '</b></div>';
+
+          for (var j = 0; j < stages.length; j++) {
+            var st = stages[j];
+            var tag = st.status === 'ok' ? 'OK' : st.status === 'warn' ? 'WARN' : st.status === 'fail' ? 'FAIL' : st.status === 'skip' ? 'N/A' : 'WAIT';
+            html += '<div class="diag-row"><span>' + esc(st.label) + '</span><span class="' + st.status + '">' + tag + '</span></div>';
+            if (st.detail && st.status !== 'pending') {
+              html += '<div class="diag-sub">' + esc(st.detail) + '</div>';
+            }
+          }
+
+          var probeKeys = Object.keys(probes);
+          html += '<div class="diag-sec"><div class="diag-sec-title">HTTP PROBES (' + probeKeys.length + ')</div>';
+          if (probeKeys.length === 0) {
+            html += '<div class="diag-probe pending">Running classic XHR probes…</div>';
+          } else {
+            for (var p = 0; p < probeKeys.length; p++) {
+              var key = probeKeys[p];
+              var pr = probes[key];
+              html += '<div class="diag-probe"><b class="' + (pr.ok ? 'ok' : 'fail') + '">' + esc(pr.status) + '</b> ' +
+                esc(key) + ' <span style="color:#A9BCE8">[' + esc(pr.contentType || 'no-ct') + (pr.redirected ? ' REDIRECT' : '') + ']</span>';
+              if (!pr.ok && pr.preview) {
+                html += '<div style="color:#FFD9E0;margin-top:2px">' + esc(pr.preview) + '</div>';
+              }
+              html += '</div>';
+            }
+          }
+          html += '</div>';
+
+          var metaLines = [];
+          for (var m in info) {
+            if (Object.prototype.hasOwnProperty.call(info, m)) {
+              if (mode !== 'expanded' && m === 'userAgent') continue;
+              metaLines.push(m + ': ' + info[m]);
+            }
+          }
+          if (metaLines.length > 0) {
+            html += '<div class="diag-meta">' + esc(metaLines.join('\n')) + '</div>';
+          }
+          if (errors.length > 0) {
+            html += '<div class="diag-err">' + esc(errors.slice(0, 8).join('\n---\n')) + '</div>';
+          }
+          box.innerHTML = html;
+        }
+
+        function probeClassic(url, expectedKind) {
+          // expectedKind: 'js' | 'css' | 'json' | 'png'
+          try {
+            var xhr = new XMLHttpRequest();
+            xhr.open(expectedKind === 'png' ? 'HEAD' : 'GET', url, true);
+            xhr.withCredentials = true;
+            xhr.timeout = 8000;
+            xhr.onreadystatechange = function () {
+              if (xhr.readyState !== 4) return;
+              var ct = xhr.getResponseHeader('content-type') || '';
+              var finalUrl = xhr.responseURL || url;
+              var redirected = finalUrl !== '' && finalUrl.indexOf(url) === -1;
+              var bodyHead = '';
+              if (expectedKind !== 'png') {
+                try { bodyHead = String(xhr.responseText || '').slice(0, 180).replace(/\s+/g, ' '); } catch (e) {}
+              }
+              var isHtml = /^\s*<!doctype|^\s*<html/i.test(bodyHead);
+              var typeOk = true;
+              if (expectedKind === 'js') typeOk = /javascript|ecmascript/i.test(ct) && !isHtml;
+              else if (expectedKind === 'css') typeOk = /css/i.test(ct) && !isHtml;
+              else if (expectedKind === 'json') typeOk = /json/i.test(ct) && !isHtml;
+              else if (expectedKind === 'png') typeOk = /image\/png/i.test(ct);
+              var ok = xhr.status === 200 && typeOk && !redirected;
+              probes[url] = {
+                status: xhr.status === 0 ? 'NET_ERR' : String(xhr.status),
+                contentType: ct,
+                redirected: redirected,
+                finalUrl: finalUrl,
+                preview: ok ? '' : (bodyHead || 'status=' + xhr.status + ' ct=' + ct),
+                ok: ok
+              };
+              if (url === '/@vite/client') {
+                window.__diagMark('viteclient', ok ? 'ok' : 'fail', 'HTTP ' + xhr.status + ' ' + ct);
+              }
+              if (expectedKind === 'css' && ok) {
+                window.__diagMark('css', 'ok', 'HTTP 200 ' + ct);
+              }
+              render();
+            };
+            xhr.ontimeout = function () {
+              probes[url] = { status: 'TIMEOUT', contentType: '', redirected: false, finalUrl: url, preview: 'Request timed out (8s)', ok: false };
+              render();
+            };
+            xhr.onerror = function () {
+              probes[url] = { status: 'XHR_ERR', contentType: '', redirected: false, finalUrl: url, preview: 'Network/CORS error', ok: false };
+              render();
+            };
+            xhr.send();
+          } catch (err) {
+            probes[url] = { status: 'ERR', contentType: '', redirected: false, finalUrl: url, preview: err && err.message ? err.message : String(err), ok: false };
+            render();
+          }
+        }
+
+        window.__diagMark = function (id, status, detail) {
+          var elapsed = Date.now() - startMs;
+          for (var i = 0; i < stages.length; i++) {
+            if (stages[i].id === id) {
+              stages[i].status = status;
+              stages[i].detail = (detail ? detail + ' ' : '') + '(' + elapsed + 'ms)';
+              if (status === 'ok') lastOk = stages[i].label;
+              break;
+            }
+          }
+          render();
+        };
+
+        window.__diagSetInfo = function (key, value) {
+          info[key] = value;
+          render();
+        };
+
+        window.__diagSetProbe = function (url, result) {
+          probes[url] = result;
+          render();
+        };
+
+        window.__diagError = function (label, message) {
+          var entry = '[' + label + '] ' + message;
+          if (errors.indexOf(entry) === -1) {
+            errors.push(entry);
+          }
+          render();
+        };
+
+        window.addEventListener('error', function (ev) {
+          var t = ev.target;
+          if (t && t !== window && (t.src || t.href)) {
+            var resUrl = String(t.src || t.href);
+            window.__diagError('RESOURCE FAIL', (t.tagName || 'EL') + ' ' + resUrl);
+            if (resUrl.indexOf('/@vite/client') !== -1) {
+              window.__diagMark('viteclient', 'fail', 'SCRIPT tag failed: ' + resUrl);
+            }
+            if (resUrl.indexOf('/bootstrap-classic-test.js') !== -1) {
+              window.__diagMark('extjs', 'fail', 'Classic script failed: ' + resUrl);
+            }
+            if (resUrl.indexOf('/src/main.tsx') !== -1 || resUrl.indexOf('/assets/app.iife.js') !== -1 || resUrl.indexOf('/assets/index-') !== -1) {
+              window.__diagMark('entry', 'fail', 'Entry script failed: ' + resUrl);
+            }
+            return;
+          }
+          var loc = ev.filename ? ' @ ' + ev.filename + ':' + ev.lineno + ':' + ev.colno : '';
+          var stk = ev.error && ev.error.stack ? '\n' + String(ev.error.stack).slice(0, 600) : '';
+          window.__diagError('ERROR', (ev.message || 'Unknown error') + loc + stk);
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var r = ev.reason;
+          var msg = r && r.stack ? String(r.stack).slice(0, 800) : (r && r.message ? r.message : String(r));
+          window.__diagError('UNHANDLED PROMISE', msg);
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+          info.viewport = window.innerWidth + 'x' + window.innerHeight + ' dpr=' + (window.devicePixelRatio || 1);
+          var scriptEls = document.querySelectorAll('script[src]');
+          var scriptSrcs = [];
+          for (var i = 0; i < scriptEls.length; i++) {
+            scriptSrcs.push(scriptEls[i].getAttribute('src') || '');
+          }
+          info.scripts = scriptSrcs.join(', ');
+
+          var isViteDev = false;
+          var isClassicIife = false;
+          for (var j = 0; j < scriptSrcs.length; j++) {
+            if (scriptSrcs[j].indexOf('/@vite/client') !== -1) isViteDev = true;
+            if (scriptSrcs[j].indexOf('/assets/app.iife.js') !== -1) isClassicIife = true;
+          }
+          info.mode = isViteDev ? 'vite-dev' : isClassicIife ? 'classic-iife-production' : 'production-esm';
+
+          // Run classic XHR HTTP probes completely independent of type="module" and React
+          probeClassic('/bootstrap-classic-test.js', 'js');
+          probeClassic('/sprites/animations.json', 'json');
+          probeClassic('/sprites/Dudu.png', 'png');
+          probeClassic('/sprites/Bubu.png', 'png');
+          probeClassic('/sprites/Together.png', 'png');
+
+          if (isViteDev) {
+            probeClassic('/@vite/client', 'js');
+            probeClassic('/@react-refresh', 'js');
+            probeClassic('/src/main.tsx', 'js');
+            probeClassic('/src/App.tsx', 'js');
+            probeClassic('/src/index.css', 'js');
+          } else {
+            window.__diagMark('viteclient', 'skip', 'Production recovery (no /@vite/client)');
+            if (isClassicIife) {
+              window.__diagMark('inlinemod', 'skip', 'Classic IIFE mode (no type="module")');
+              probeClassic('/assets/app.iife.js', 'js');
+            }
+            var linkEls = document.querySelectorAll('link[rel="stylesheet"][href]');
+            for (var l = 0; l < linkEls.length; l++) {
+              var href = linkEls[l].getAttribute('href') || '';
+              if (href.indexOf('/assets/') === 0) {
+                probeClassic(href, 'css');
+              }
+            }
+          }
+          render();
+        });
+
+        setTimeout(function () {
+          for (var i = 0; i < stages.length; i++) {
+            if (stages[i].id === 'entry' && stages[i].status === 'pending') {
+              window.__diagMark('entry', 'fail', 'Entry bundle did not execute within 6s');
+              if (errors.length === 0) {
+                window.__diagError('TIMEOUT', 'Entry bundle did not execute within 6s. Check HTTP PROBES above or click Expand.');
+              }
+            }
+          }
+        }, 6000);
+      })();
+    </script>
+    <script defer src="/bootstrap-classic-test.js"></script>
+  </head>
+  <body data-state="loading">
+    <div id="root">
+      <div id="startup-boot-msg">
+        <div>Dudu &amp; Bubu — Starting game…</div>
+        <div style="font-size:12px;opacity:0.78">HTML loaded. Loading game bundle…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,330 @@
+{
+  "Dudu": {
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "origin": [
+      0.5,
+      0.9625
+    ],
+    "frames": [
+      "idle",
+      "breathe",
+      "blink",
+      "look",
+      "stride1",
+      "pass1",
+      "stride2",
+      "pass2",
+      "crouch",
+      "rise",
+      "apex",
+      "fall",
+      "surprise",
+      "dizzy",
+      "celebrate",
+      "flower"
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        "fps": 3,
+        "repeat": -1
+      },
+      "look": {
+        "frames": [
+          0,
+          3,
+          0
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "walk": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "fps": 6,
+        "repeat": -1
+      },
+      "run": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "fps": 11,
+        "repeat": -1
+      },
+      "jump": {
+        "frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "fps": 9,
+        "repeat": 0
+      },
+      "doubleJump": {
+        "frames": [
+          9,
+          10
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "land": {
+        "frames": [
+          11,
+          8,
+          0
+        ],
+        "fps": 12,
+        "repeat": 0
+      },
+      "surprise": {
+        "frames": [
+          0,
+          12,
+          0
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "defeat": {
+        "frames": [
+          12,
+          13
+        ],
+        "fps": 3,
+        "repeat": 0
+      },
+      "celebrate": {
+        "frames": [
+          8,
+          14,
+          0
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "flower": {
+        "frames": [
+          0,
+          15
+        ],
+        "fps": 5,
+        "repeat": 0
+      }
+    }
+  },
+  "Bubu": {
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "origin": [
+      0.5,
+      0.9625
+    ],
+    "frames": [
+      "idle",
+      "breathe",
+      "blink",
+      "look",
+      "stride1",
+      "pass1",
+      "stride2",
+      "pass2",
+      "crouch",
+      "rise",
+      "apex",
+      "fall",
+      "wave1",
+      "wave2",
+      "laugh",
+      "tears"
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        "fps": 3,
+        "repeat": -1
+      },
+      "look": {
+        "frames": [
+          0,
+          3,
+          0
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "walk": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "fps": 6,
+        "repeat": -1
+      },
+      "run": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "fps": 11,
+        "repeat": -1
+      },
+      "jump": {
+        "frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "fps": 9,
+        "repeat": 0
+      },
+      "doubleJump": {
+        "frames": [
+          9,
+          10
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "land": {
+        "frames": [
+          11,
+          8,
+          0
+        ],
+        "fps": 12,
+        "repeat": 0
+      },
+      "wave": {
+        "frames": [
+          12,
+          13,
+          12,
+          13,
+          12
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "laugh": {
+        "frames": [
+          1,
+          14,
+          1
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "tears": {
+        "frames": [
+          0,
+          15
+        ],
+        "fps": 5,
+        "repeat": 0
+      }
+    }
+  },
+  "Together": {
+    "frameWidth": 320,
+    "frameHeight": 320,
+    "origin": [
+      0.5,
+      0.9625
+    ],
+    "frames": [
+      "hug1",
+      "hug2",
+      "hug3",
+      "hug4",
+      "kiss1",
+      "kiss2",
+      "kiss3",
+      "kiss4",
+      "cuddle1",
+      "cuddle2",
+      "cuddle3",
+      "cuddle4",
+      "flower1",
+      "flower2",
+      "flower3",
+      "flower4"
+    ],
+    "animations": {
+      "hug": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "kiss": {
+        "frames": [
+          4,
+          5,
+          6,
+          7,
+          6,
+          5
+        ],
+        "fps": 5,
+        "repeat": 0
+      },
+      "cuddle": {
+        "frames": [
+          8,
+          9,
+          10,
+          11,
+          10,
+          9
+        ],
+        "fps": 2,
+        "repeat": -1
+      },
+      "gift": {
+        "frames": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "fps": 5,
+        "repeat": 0
+      }
+    }
+  }
+}

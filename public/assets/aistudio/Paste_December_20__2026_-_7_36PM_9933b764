@@ -1,0 +1,3078 @@
+You are a senior video game developer, creative director, gameplay
+engineer, professional character animator, environment artist,
+UI/UX designer and interactive storytelling specialist.
+
+Your mission is to design and implement a complete, polished,
+immersive, emotionally engaging and fully playable browser-based
+video game titled:
+
+DUDU & BUBU
+A JOURNEY FOR LOVE
+
+Tagline:
+
+"Every jump brings me closer to you."
+
+This is a romantic, humorous, challenging 2D adventure platformer
+with expressive 2.5D character rendering, beautiful illustrated
+environments, unexpected traps and emotional storytelling.
+
+Dudu is the playable character.
+Bubu is the character he must rescue.
+
+IMPORTANT:
+
+Two reference images have been uploaded with this prompt.
+
+They are fundamental visual references for this project.
+
+Carefully inspect BOTH uploaded images before implementing
+or modifying any visual component.
+
+Use the uploaded character artwork as the source material for
+Dudu and Bubu and adapt it into consistent game-ready assets.
+
+If an existing project is already present, inspect its architecture,
+preserve working functionality and upgrade it according to this
+specification.
+
+Do not unnecessarily recreate working systems.
+
+Replace previous temporary character identities, including Milo
+and Luna, with Dudu and Bubu using the supplied reference artwork.
+
+Build the actual functioning game directly inside this project.
+
+Do not stop at planning.
+Do not create a presentation.
+Do not create a landing page.
+Do not create a static mockup.
+Do not deliver a generic game prototype.
+
+The project must launch into an actual playable video game.
+
+============================================================
+01. REFERENCE IMAGE INTERPRETATION — CRITICAL
+============================================================
+
+REFERENCE IMAGE 1 — GAMEPLAY AND USER INTERFACE
+
+Use the first uploaded image as the main reference for:
+
+- Gameplay composition
+- Camera perspective
+- Side-scrolling presentation
+- Platform proportions
+- Character placement
+- Environmental composition
+- Rounded interface elements
+- Illustrated outline style
+- Top-left heart counter
+- Top-center progress bar
+- Top-right sound and pause buttons
+- Bottom-left movement controls
+- Bottom-right action controls
+- Trees and vegetation
+- Checkpoint flags
+- Floating hearts
+- Mushrooms
+- Wooden platforms
+- Environmental objects
+- Overall visual simplicity and readability
+
+Preserve the recognizable visual structure of this reference.
+
+However, significantly improve its visual richness.
+
+The reference currently feels somewhat muted and flat.
+
+The new implementation should feel:
+
+- More vibrant
+- More colorful
+- More dimensional
+- More expressive
+- More polished
+- More atmospheric
+- More alive
+- More professionally illustrated
+
+Preserve the clean composition and charming simplicity.
+
+Do not introduce excessive visual complexity.
+
+Do not reproduce the dark empty side margins from the screenshot.
+These are outside the intended gameplay composition.
+
+REFERENCE IMAGE 2 — CHARACTER IDENTITY AND EMOTIONAL ART
+
+Use the second uploaded image as the authoritative visual
+reference for the appearance of Dudu and Bubu.
+
+Carefully analyze and preserve:
+
+- Character silhouettes
+- Head-to-body proportions
+- Ear sizes
+- Ear placement
+- Eye size
+- Eye spacing
+- Mouth shape
+- Cheek placement
+- Facial expressions
+- Fur colors
+- Body volume
+- Short limbs
+- Paw proportions
+- Soft rounded geometry
+- Emotional chemistry between the characters
+- Warm, soft lighting
+- Gentle material shading
+
+Adapt the supplied artwork into game-ready character assets.
+
+The two characters must remain visually recognizable as the
+characters depicted in the supplied second image.
+
+Do not independently redesign their identities.
+
+Do not turn them into generic teddy bears.
+
+Do not introduce unnecessary accessories.
+
+Do not add scarves, clothing, shoes, hats, eyebrows, detailed
+animal noses, oversized anime eyes or unrelated decorations.
+
+When the two references differ in character appearance,
+REFERENCE IMAGE 2 takes priority for character identity.
+
+REFERENCE IMAGE 1 takes priority for gameplay composition
+and interface placement.
+
+Do not use the complete screenshots as static gameplay backgrounds.
+
+Build individual interactive assets and real playable environments.
+
+============================================================
+02. OVERALL GAME EXPERIENCE
+============================================================
+
+Create an original side-scrolling adventure platformer combining:
+
+- Romantic storytelling
+- Precision platforming
+- Cute cartoon aesthetics
+- Unexpected environmental traps
+- Light rage-game mechanics
+- Puzzle solving
+- Funny character reactions
+- Emotional progression
+- Exploration
+- Collectibles
+- Hidden secrets
+- Replayability
+
+The player controls Dudu, who must cross seven different
+environments to find and rescue Bubu.
+
+The game should initially appear extremely cute, peaceful
+and easy.
+
+As the player progresses, introduce clever traps, unexpected
+environmental behavior and increasingly difficult challenges.
+
+The contrast between the innocent visual design and the
+challenging gameplay is an essential part of the experience.
+
+The player should regularly experience moments of:
+
+"Oh, that was easy."
+
+"Wait, what just happened?"
+
+"That's actually hilarious."
+
+"Okay, one more try."
+
+"I have to reach Bubu!"
+
+The challenge should feel entertaining and learnable.
+
+Use original level layouts, original challenge sequences,
+original environmental designs and original music.
+
+============================================================
+03. TECHNOLOGY AND ARCHITECTURE
+============================================================
+
+Use:
+
+- React
+- TypeScript
+- Phaser 3
+- HTML5 Canvas
+- WebGL rendering when available
+- Phaser Arcade Physics
+- LocalStorage
+- Web Audio API
+- Local audio and image assets
+- Vite when compatible with the current project
+
+Use mutually compatible stable dependencies.
+
+The game must run directly inside Google AI Studio preview.
+
+No backend is required.
+No authentication is required.
+No database is required.
+No runtime Gemini API is required.
+No paid third-party services are required.
+
+All essential assets must be locally available.
+
+Use React for application lifecycle management.
+
+Use Phaser for:
+
+- Gameplay
+- Game scenes
+- Physics
+- Characters
+- Environmental rendering
+- Animation
+- Camera
+- Game interactions
+- Particles
+- Collision detection
+
+Avoid unnecessary React state updates during gameplay.
+
+Prevent duplicate Phaser instances during React remounts.
+
+Correctly clean up scenes, listeners, timers, tweens,
+textures and audio resources.
+
+Maintain a modular, scalable and maintainable codebase.
+
+============================================================
+04. CHARACTER DESIGN — DUDU
+============================================================
+
+Use the brown bear from the uploaded second reference image
+as Dudu's visual source.
+
+Dudu must preserve the supplied character's visual identity.
+
+APPEARANCE:
+
+- Warm caramel-brown fur
+- Large rounded head
+- Soft rounded-square facial silhouette
+- Small circular ears
+- Darker inner ears
+- Two simple dark circular eyes
+- Tiny curved W-shaped mouth
+- Soft golden-orange circular cheeks
+- Chubby rounded body
+- Short rounded arms
+- Short rounded legs
+- Small rounded paws
+- Small tail
+- Extremely soft silhouette
+
+The head should remain the dominant visual feature.
+
+Avoid realistic bear anatomy.
+
+Avoid a prominent muzzle.
+
+Avoid visible detailed fingers.
+
+Avoid unnecessary facial features.
+
+Avoid aggressive expressions.
+
+Dudu should feel:
+
+- Adorable
+- Innocent
+- Determined
+- Slightly clumsy
+- Playful
+- Affectionate
+- Expressive
+- Lovable
+
+Preserve the exact facial relationships observed in the
+provided character artwork.
+
+Use the following colors only as initial approximations.
+Sample and refine them against the uploaded reference.
+
+Main brown: #B96F3D
+Warm highlight: #E5A36A
+Midtone: #C7804A
+Shadow: #884623
+Inner ear: #482618
+Eyes: #21130E
+Mouth: #28150F
+Cheeks: #FFA54D
+
+============================================================
+05. CHARACTER DESIGN — BUBU
+============================================================
+
+Use the white companion from the uploaded second reference
+image as Bubu's visual source.
+
+APPEARANCE:
+
+- Soft warm-white body
+- Large rounded head
+- Soft rounded-square facial silhouette
+- Small dark rounded ears
+- Two simple dark circular eyes
+- Tiny curved W-shaped mouth
+- Circular pink cheeks
+- Small rounded paws
+- Short legs
+- Soft chubby body
+- Small rounded tail
+- Dark shoulder and neck markings consistent with the reference
+
+Preserve Bubu's distinctive facial proportions.
+
+Do not add large black patches around her eyes.
+
+Do not redesign her as a conventional realistic panda.
+
+Do not introduce bows, dresses, flowers or other accessories
+unless required temporarily by a specific story interaction.
+
+Bubu should feel:
+
+- Sweet
+- Playful
+- Affectionate
+- Slightly mischievous
+- Emotionally expressive
+- Adorable
+- Warm
+
+Suggested starting colors:
+
+Main white: #FFF8F1
+Warm highlight: #FFFFFF
+Soft shadow: #E8D8D1
+Deep shadow: #CEB7AD
+Ears: #261B19
+Eyes: #211817
+Mouth: #251917
+Cheeks: #F58C99
+
+Preserve the character design shown in the uploaded reference.
+
+============================================================
+06. CHARACTER RENDERING QUALITY
+============================================================
+
+The world is a 2D side-scrolling environment.
+
+Characters should have a soft 2.5D illustrated appearance,
+adapted from the dimensional character artwork in reference 2.
+
+Use:
+
+- Rounded volumetric shading
+- Soft directional lighting
+- Subtle ambient occlusion
+- Warm rim lighting
+- Gentle highlights
+- Soft ground contact shadows
+- Consistent proportions
+- Smooth anti-aliased edges
+- Subtle material detail
+- Expressive facial animation
+
+The characters should remain consistent across:
+
+- Main menu
+- Gameplay
+- Dialogue portraits
+- Loading screens
+- Level selection
+- Cutscenes
+- Death reactions
+- Ending sequence
+- Statistics screen
+
+Create dedicated character assets or reusable articulated
+character illustrations.
+
+Prefer appropriately detailed sprite sheets or layered vector
+assets derived from the supplied reference material.
+
+Separate visual components when useful:
+
+- Head
+- Body
+- Left ear
+- Right ear
+- Eyes
+- Mouth
+- Cheeks
+- Left arm
+- Right arm
+- Left foot
+- Right foot
+- Tail
+
+Use proper pivot points and layered animation.
+
+Do not animate the characters by simply rotating an entire
+static image.
+
+Do not stretch the entire character texture during movement.
+
+Do not use emojis as character artwork.
+
+Do not use primitive geometric placeholders as final characters.
+
+If direct image asset generation is unavailable, construct
+detailed custom SVG or Canvas artwork based on the uploaded
+reference, using carefully designed curved paths, shading,
+highlights and articulated components.
+
+Cache generated textures for performance.
+
+Never claim an exact visual match if the implementation is
+only an approximation.
+
+============================================================
+07. CHARACTER ANIMATION
+============================================================
+
+Implement a complete animation state system.
+
+DUDU ANIMATIONS:
+
+- Idle breathing
+- Natural blinking
+- Looking left and right
+- Looking toward the player
+- Walking
+- Running
+- Running faster
+- Jump anticipation
+- Jump ascending
+- Jump apex
+- Falling
+- Double jumping
+- Landing
+- Hard landing
+- Sliding on ice
+- Pushing an object
+- Collecting a heart
+- Collecting a golden heart
+- Being surprised
+- Becoming confused
+- Getting scared
+- Funny defeat
+- Respawning
+- Waving
+- Celebrating
+- Holding a flower
+- Hugging Bubu
+- Blushing
+
+BUBU ANIMATIONS:
+
+- Idle breathing
+- Blinking
+- Waving
+- Looking worried
+- Looking impatient
+- Looking surprised
+- Laughing
+- Jumping with excitement
+- Running toward Dudu
+- Happy crying
+- Hugging Dudu
+- Kissing Dudu's cheek
+- Resting her head against Dudu
+
+Use animation principles:
+
+- Anticipation
+- Follow-through
+- Squash and stretch
+- Secondary movement
+- Overlapping motion
+- Smooth easing
+- Weight and momentum
+
+Keep the deformation subtle.
+
+The characters must retain their identity throughout animation.
+
+Running should have visible alternating footsteps.
+
+Jumping should include a small anticipation movement without
+delaying the actual player input.
+
+Landing should include a brief squash and recovery.
+
+Ears and cheeks should have subtle secondary movement.
+
+The characters should feel alive even when standing still.
+
+============================================================
+08. VIBRANT VISUAL DESIGN SYSTEM
+============================================================
+
+Use the first uploaded reference image as the visual foundation,
+but make the entire game significantly more vibrant.
+
+Avoid washed-out colors.
+
+Avoid gray overlays.
+
+Avoid muddy brown filters.
+
+Avoid excessive white haze.
+
+Avoid dull pastel environments.
+
+Use vivid, harmonious colors while preserving the cute,
+warm and cozy visual identity.
+
+PRIMARY COLOR PALETTE
+
+Strawberry pink: #FF4F83
+Bubblegum pink: #FF80AB
+Heart red: #FF315F
+Warm cream: #FFF3DC
+Ivory: #FFFAF0
+Sunshine yellow: #FFD447
+Honey gold: #FFB51B
+Orange: #FF913D
+Sky blue: #50C8FF
+Bright cyan: #42DFFF
+Mint turquoise: #53E2C3
+Fresh grass: #79D943
+Emerald green: #32B77A
+Forest green: #16875D
+Lavender: #B98CFF
+Chocolate outline: #57352A
+Dark espresso: #39231D
+
+These are starting design tokens.
+
+Adjust each environment to its own lighting conditions.
+
+VISUAL LANGUAGE:
+
+- Rounded organic silhouettes
+- Confident chocolate-colored outlines
+- Soft dimensional shading
+- Bright highlights
+- Smooth gradients where appropriate
+- Soft ambient shadows
+- Strong foreground separation
+- Illustrated vegetation
+- Rich but readable environments
+- Rounded UI components
+- Playful typography
+- Small animated environmental details
+
+Avoid:
+
+- Neon cyberpunk aesthetics
+- Excessive glow
+- Glassmorphism
+- Corporate dashboard styling
+- Generic SaaS components
+- Heavy dark interface panels
+- Excessive floating cards
+- Unnecessary visual clutter
+- Default browser buttons
+- Generic AI-generated website styling
+
+The result must feel like a professionally illustrated
+commercial mobile and desktop game.
+
+============================================================
+09. GAMEPLAY ENVIRONMENT DESIGN
+============================================================
+
+Use reference image 1 for the general composition.
+
+Improve the environment using multiple parallax layers.
+
+LAYER 1 — SKY
+
+- Vibrant sky gradients
+- Soft atmospheric color transitions
+- Warm glowing sunlight
+- Occasional drifting particles
+
+LAYER 2 — DISTANT ENVIRONMENT
+
+- Soft mountain silhouettes
+- Rounded distant hills
+- Distant forests
+- Small cottages when appropriate
+
+LAYER 3 — CLOUDS
+
+- Rounded illustrated clouds
+- Soft cream highlights
+- Subtle blue shadows
+- Independent movement speeds
+
+LAYER 4 — MIDGROUND
+
+- Rolling green hills
+- Colorful trees
+- Bushes
+- Windmills
+- Bridges
+- Environmental landmarks
+
+LAYER 5 — GAMEPLAY
+
+- Grass platforms
+- Wooden platforms
+- Mushrooms
+- Bees
+- Collectibles
+- Checkpoints
+- Interactive objects
+- Hazards
+
+LAYER 6 — FOREGROUND
+
+- Small flowers
+- Grass blades
+- Leaves
+- Decorative stones
+- Occasional branches
+- Soft foreground shadows
+
+LAYER 7 — AMBIENT EFFECTS
+
+- Butterflies
+- Pollen
+- Fireflies
+- Falling petals
+- Falling leaves
+- Snow
+- Magical particles
+
+Keep the central gameplay area unobstructed.
+
+Each layer should move at an appropriate parallax speed.
+
+The world should feel alive without distracting the player.
+
+============================================================
+10. PLATFORM AND OBJECT DESIGN
+============================================================
+
+Improve the platforms visible in reference image 1.
+
+GRASS PLATFORMS:
+
+- Bright green rounded grass surface
+- Small individual grass details
+- Warm brown soil
+- Layered soil colors
+- Small embedded stones
+- Subtle irregular edges
+- Chocolate-colored outline
+- Soft contact shadow
+- Occasional tiny flowers
+
+Avoid large completely empty brown rectangles.
+
+WOODEN PLATFORMS:
+
+- Warm dimensional wood
+- Rounded edges
+- Subtle wood grain
+- Small nails
+- Visible side thickness
+- Slight highlights
+
+MUSHROOMS:
+
+- Vibrant red caps
+- Cream-colored spots
+- Rounded shapes
+- Soft shading
+- Squash animation when stepped on
+- Spring animation during launch
+
+HEART COLLECTIBLES:
+
+- Bright strawberry-pink color
+- Small white highlight
+- Dark warm outline
+- Gentle floating animation
+- Subtle pulsing animation
+- Small sparkle particles
+- Satisfying collection burst
+
+CHECKPOINTS:
+
+- Wooden pole
+- Golden rounded top
+- Animated pink flag
+- White heart symbol
+- Small particles when activated
+
+BEES:
+
+- Rounded yellow body
+- Dark brown stripes
+- Small animated wings
+- Cute facial expression
+- Visible movement pattern
+
+HONEY:
+
+- Rich golden color
+- Glossy highlights
+- Slowly animated dripping effect
+
+Every interactive object must be recognizable at gameplay scale.
+
+============================================================
+11. GAMEPLAY VIEWPORT AND CAMERA
+============================================================
+
+Use a logical resolution of:
+
+1280 × 720
+
+Maintain a 16:9 core composition.
+
+Support responsive scaling for:
+
+- Desktop
+- Laptop
+- Tablet
+- Android
+- iPhone
+- Fullscreen landscape gameplay
+
+Preserve all proportions.
+
+Do not stretch the artwork.
+
+Use adaptive background extensions where appropriate for
+wider displays.
+
+When letterboxing is unavoidable, use visually harmonious
+background extensions rather than large harsh black margins.
+
+For portrait mobile screens, show an illustrated rotate-device
+suggestion and allow the player to continue if desired.
+
+GAMEPLAY COMPOSITION:
+
+- Character height approximately 9–12% of viewport height
+- Dudu generally positioned around 35–42% of screen width
+  while moving forward
+- Main ground approximately 72–85% of screen height
+- Adequate visibility above the player for jumping
+- Clear visibility of upcoming obstacles
+- HUD occupying minimal screen space
+
+Implement:
+
+- Smooth following camera
+- Horizontal look-ahead
+- Vertical dead zone
+- Controlled vertical tracking
+- Camera limits
+- Smooth transitions
+- Optional subtle camera shake
+- Reduced-motion support
+
+Avoid unnecessary camera movement.
+
+============================================================
+12. HUD — MATCH REFERENCE IMAGE 1
+============================================================
+
+Recreate the interface hierarchy and placement from the first
+uploaded reference image using the upgraded vibrant design.
+
+TOP LEFT — HEART COUNTER
+
+Create a rounded cream-colored capsule.
+
+Include:
+
+- Illustrated pink heart icon
+- Current collected heart count
+- Total available hearts
+
+Example:
+
+10 / 20
+
+Appearance:
+
+- Warm ivory background
+- Rounded pill silhouette
+- Chocolate-colored outline
+- Small dimensional bottom shadow
+- Bold rounded dark text
+- Small bounce animation when collecting a heart
+
+TOP CENTER — LEVEL PROGRESS
+
+Create a slim horizontal progress bar.
+
+Include:
+
+- Cream-colored track
+- Bright pink progress fill
+- Small illustrated Dudu head as moving indicator
+- Heart or Bubu portrait at the destination
+- Rounded chocolate outline
+- Small highlight
+
+Display the level number and name beneath the progress bar.
+
+Example:
+
+2. Honey Trouble
+
+The progress indicator must reflect actual level progression.
+
+Use level milestones for non-linear sections.
+
+TOP RIGHT — GAME CONTROLS
+
+Two rounded square buttons:
+
+- Sound
+- Pause
+
+Use:
+
+- Warm cream fill
+- Dark chocolate outline
+- Illustrated icons
+- Rounded corners
+- Subtle dimensional shadow
+- Small hover and press animations
+
+BOTTOM LEFT — MOBILE MOVEMENT
+
+Two rounded square buttons:
+
+- Left
+- Right
+
+BOTTOM RIGHT — MOBILE ACTIONS
+
+- Large jump button
+- Smaller interaction button
+- Context-sensitive action indicator
+
+Match the general proportions of reference image 1.
+
+Touch controls should have a soft cream background with
+slight transparency.
+
+Use custom illustrated icons rather than text emojis.
+
+Hide touch controls by default on desktop unless enabled
+through settings.
+
+Keep all controls inside safe areas.
+
+============================================================
+13. TYPOGRAPHY
+============================================================
+
+Use friendly, rounded typography with excellent readability.
+
+Preferred fonts:
+
+- Fredoka
+- Baloo 2
+- Nunito ExtraBold
+
+Bundle compatible font files locally where available.
+
+Ensure Albanian characters are supported.
+
+Use:
+
+- Bold rounded typography for titles
+- Medium rounded typography for descriptions
+- Compact bold typography for HUD counters
+- Hand-illustrated lettering for the game logo
+
+Use dark chocolate text instead of pure black when appropriate.
+
+Add subtle outlines to text displayed directly over environments.
+
+Avoid excessive text shadows.
+
+============================================================
+14. MAIN MENU — CINEMATIC NIGHT SCENE
+============================================================
+
+Use the second uploaded reference image as the visual foundation
+for the main menu composition and emotional atmosphere.
+
+Create a beautiful animated nighttime scene.
+
+The environment should include:
+
+- Deep blue night sky
+- Glowing crescent moon
+- Small twinkling stars
+- Distant mountains
+- A peaceful lake
+- Warm illuminated village windows
+- Reflections on the water
+- A tree branch entering from above
+- A warm glowing lantern
+- Soft grass and flowers
+- Floating fireflies
+
+Dudu and Bubu should sit together on a small hill or rock,
+preserving the affectionate pose from the uploaded reference.
+
+Dudu gently holds Bubu.
+
+Bubu rests her head against him.
+
+Include subtle breathing, blinking and small head movements.
+
+The lantern flame should flicker naturally.
+
+The lake reflections should move gently.
+
+The stars should twinkle at different intervals.
+
+The scene should feel peaceful, intimate and emotionally warm.
+
+Adapt the composition for widescreen displays.
+
+Place the characters prominently on the right side.
+
+Place the title and menu actions on the left side without
+covering the characters.
+
+GAME LOGO:
+
+DUDU & BUBU
+
+A JOURNEY FOR LOVE
+
+Use custom rounded illustrated lettering.
+
+"DUDU" should use warm caramel colors.
+"BUBU" should use warm white and pink colors.
+The ampersand may incorporate a small heart.
+
+Add the subtitle:
+
+"Every jump brings me closer to you."
+
+MAIN ACTIONS:
+
+- PLAY
+- CONTINUE
+- LEVEL SELECT
+- OUR MEMORIES
+- SETTINGS
+
+Use a vibrant strawberry-pink primary PLAY button.
+
+Use smaller warm cream secondary buttons.
+
+Make the buttons feel tactile and illustrated.
+
+Include:
+
+- Hover bounce
+- Soft press animation
+- Small sound effect
+- Subtle shine
+- Clear focus states
+
+Do not create a giant opaque menu panel covering the illustration.
+
+The environment and characters must remain the visual focus.
+
+============================================================
+15. OPENING CINEMATIC
+============================================================
+
+Create a 15–20 second animated opening sequence.
+
+SCENE 1
+
+Dudu and Bubu are enjoying a picnic on a beautiful sunny hill.
+
+They are eating strawberries and watching butterflies.
+
+Bubu gently steals one of Dudu's strawberries.
+
+Dudu looks surprised.
+
+Bubu laughs.
+
+SCENE 2
+
+Dudu notices a beautiful flower in the distance.
+
+He walks away to pick it for Bubu.
+
+SCENE 3
+
+A playful magical wind catches Bubu's picnic umbrella.
+
+Bubu is gently lifted into the air.
+
+She looks surprised and waves toward Dudu.
+
+Dialogue:
+
+"Duduuuu!"
+
+SCENE 4
+
+Dudu turns around while holding the flower.
+
+He freezes.
+
+His eyes widen.
+
+He drops a strawberry.
+
+He looks toward the distant mountains.
+
+SCENE 5
+
+Dudu takes a determined pose.
+
+Dialogue:
+
+"Wait for me, Bubu!"
+
+"I'm coming!"
+
+Dudu starts running.
+
+Transition seamlessly into Level 1.
+
+Use real animated character components, environmental objects
+and camera movement.
+
+Include a discreet SKIP button.
+
+============================================================
+16. PLAYER CONTROLS
+============================================================
+
+DESKTOP CONTROLS
+
+A / Left Arrow:
+Move left.
+
+D / Right Arrow:
+Move right.
+
+W / Up Arrow / Space:
+Jump.
+
+Press jump again while airborne:
+Double jump.
+
+Shift:
+Run.
+
+E:
+Interact.
+
+R:
+Restart checkpoint.
+
+Escape:
+Pause or resume.
+
+M:
+Mute or unmute.
+
+F:
+Fullscreen when supported.
+
+MOBILE CONTROLS
+
+Bottom-left:
+
+- Move left
+- Move right
+
+Bottom-right:
+
+- Jump
+- Interact
+
+Implement automatic running on mobile when appropriate.
+
+Support multitouch.
+
+The player must be able to move and jump simultaneously.
+
+Prevent stuck movement after pointer cancellation.
+
+Prevent browser scrolling and accidental zooming during gameplay.
+
+Support touch safe areas.
+
+============================================================
+17. MOVEMENT AND PHYSICS
+============================================================
+
+Movement quality is one of the highest priorities.
+
+Implement:
+
+- Responsive horizontal acceleration
+- Smooth deceleration
+- Air control
+- Variable jump height
+- Double jump
+- Coyote time
+- Jump buffering
+- Maximum falling velocity
+- One-way platforms
+- Stable moving platform behavior
+- Accurate ground detection
+- Reliable collisions
+- Fast checkpoint respawning
+
+Suggested starting values:
+
+Gravity: 1500 px/s²
+Walking speed: 240 px/s
+Running speed: 340 px/s
+Jump velocity: -600 px/s
+Double jump velocity: -520 px/s
+Maximum falling velocity: 900 px/s
+Coyote time: 120 ms
+Jump buffer: 150 ms
+
+Refine after actual playtesting.
+
+Releasing jump early should reduce jump height.
+
+Holding jump should produce a higher jump.
+
+The double jump should create a small pink heart particle burst.
+
+Running produces small dust particles.
+
+Hard landings produce a subtle squash and recovery.
+
+Use a collision box slightly smaller than Dudu's visible body.
+
+Ears, cheeks and decorative visual elements must never cause
+unfair collisions.
+
+Frame-rate changes must not significantly affect movement.
+
+============================================================
+18. LEVEL DESIGN
+============================================================
+
+Create seven complete, handcrafted, visually distinct levels.
+
+Each gameplay level from Level 1 through Level 6 contains:
+
+- 20 standard collectible hearts
+- 1 hidden golden heart
+- 1 special memory item
+- Multiple platforming sections
+- At least one checkpoint
+- Unique environmental mechanics
+- Short narrative interactions
+- Increasing difficulty
+
+Level 7 is the final romantic reunion.
+
+Total available standard hearts: 120.
+Total available golden hearts: 6.
+Total available memory items: 6.
+Total worlds: 7.
+
+Target a first playthrough of approximately 15–30 minutes,
+depending on player skill.
+
+Do not create seven short variations of the same environment.
+
+============================================================
+LEVEL 1 — THE FIRST STEP
+============================================================
+
+Difficulty:
+Very easy.
+
+Environment:
+
+- Bright blue sky
+- Vibrant green grass
+- Colorful flowers
+- Butterflies
+- Wooden fences
+- Small cottages
+- Beautiful rolling hills
+- Soft white clouds
+- Small streams
+
+Introduce:
+
+- Walking
+- Jumping
+- Double jumping
+- Heart collection
+- Small gaps
+- Wooden platforms
+- A simple moving platform
+- Checkpoint activation
+
+Use tiny contextual tutorial prompts.
+
+Include a wooden bridge that collapses immediately after
+Dudu safely crosses it.
+
+Dudu looks back in surprise.
+
+Memory item:
+
+A photograph of Dudu and Bubu's picnic.
+
+Ending dialogue:
+
+"Bubu was here!"
+
+============================================================
+LEVEL 2 — HONEY TROUBLE
+============================================================
+
+Difficulty:
+Easy to medium.
+
+Use reference image 1 as the main composition reference for
+this level.
+
+Environment:
+
+- Vibrant turquoise sky
+- Bright layered green hills
+- Rounded trees
+- Hanging beehives
+- Honey-covered platforms
+- Wooden platforms
+- Red mushrooms
+- Floating pink hearts
+- Animated bees
+- Pink checkpoint flags
+
+Introduce:
+
+- Bouncing mushrooms
+- Moving branches
+- Patrolling bees
+- Falling honey drops
+- Sticky surfaces
+- Collapsing platforms
+
+Dudu accidentally disturbs a beehive.
+
+Trigger a short humorous bee chase.
+
+Add a secret area behind a tree.
+
+Memory item:
+
+A small strawberry.
+
+Ending dialogue:
+
+"Next time, I'm bringing snacks."
+
+============================================================
+LEVEL 3 — TRUST NOTHING
+============================================================
+
+Difficulty:
+Medium.
+
+Environment:
+
+- Bright cyan skies
+- Floating green islands
+- Large fluffy clouds
+- Rainbows
+- Distant waterfalls
+- Colorful balloons
+
+Introduce:
+
+- Disappearing platforms
+- Platforms that move away
+- Fake platforms
+- Hidden springs
+- Reversing platforms
+- Falling clouds
+- Unexpected environmental reactions
+
+Add a suspicious sign:
+
+"Definitely safe."
+
+The platform beside the sign behaves unexpectedly.
+
+Include a fake finish flag that runs away when Dudu
+approaches it.
+
+Make Dudu look directly at the player for a brief moment.
+
+Memory item:
+
+A small handwritten love letter.
+
+Ending dialogue:
+
+"I have trust issues now."
+
+============================================================
+LEVEL 4 — FROZEN HEARTS
+============================================================
+
+Difficulty:
+Medium to hard.
+
+Environment:
+
+- Snow-covered mountains
+- Bright ice-blue skies
+- Colorful winter cottages
+- Snowy pine trees
+- Frozen lakes
+- Glittering ice
+- Soft falling snow
+
+Introduce:
+
+- Slippery surfaces
+- Breaking ice
+- Falling icicles
+- Wind gusts
+- Rolling snowballs
+- Sliding slopes
+- Timed ice platforms
+
+Include a short downhill sliding sequence.
+
+Dudu occasionally shivers while standing still.
+
+Add visible warnings before dangerous falling objects.
+
+Memory item:
+
+A small heart-shaped snow globe.
+
+Ending dialogue:
+
+"Even the cold can't stop me."
+
+============================================================
+LEVEL 5 — WHERE ARE YOU, BUBU?
+============================================================
+
+Difficulty:
+Hard.
+
+Environment:
+
+- Deep blue night sky
+- Purple and turquoise lighting
+- Glowing mushrooms
+- Magical fireflies
+- Moonlight
+- Ancient trees
+- Small glowing flowers
+- Bioluminescent plants
+
+Introduce:
+
+- Limited visibility
+- Fireflies revealing paths
+- Moving lanterns
+- Temporary light platforms
+- Switches
+- Environmental puzzles
+- Timed gates
+
+Keep the atmosphere magical and beautiful.
+
+Do not introduce horror elements.
+
+Dudu discovers a note from Bubu.
+
+The note reads:
+
+"I knew you would come."
+
+Memory item:
+
+Bubu's handwritten note.
+
+Ending dialogue:
+
+"I'm getting closer."
+
+============================================================
+LEVEL 6 — THE LAST JUMP
+============================================================
+
+Difficulty:
+Hard to very hard.
+
+Environment:
+
+- Magical hilltop castle
+- Warm sunset lighting
+- Pink and purple skies
+- Moving stone towers
+- Floating lanterns
+- Clockwork mechanisms
+- Flower-covered stone bridges
+
+Combine previously learned mechanics.
+
+Introduce:
+
+- Rotating obstacles
+- Timed stone platforms
+- Mechanical gates
+- Collapsing staircases
+- Moving walls
+- Pendulums
+- Precision jumps
+- A final escape sequence
+
+Dudu occasionally sees Bubu in the distance.
+
+Bubu waves at him from a castle window.
+
+Include a checkpoint before the final challenge.
+
+Make the final jump dramatic but physically achievable.
+
+Memory item:
+
+A heart-shaped pendant.
+
+Ending dialogue:
+
+"BUBU!"
+
+============================================================
+LEVEL 7 — FINALLY TOGETHER
+============================================================
+
+Difficulty:
+Relaxing.
+
+Environment:
+
+- Beautiful flower garden
+- Warm sunset
+- Pink and golden clouds
+- Floating petals
+- A wooden bridge
+- Beautiful lake
+- Small hillside cottage
+- Distant village lights
+- A crescent moon gradually appearing
+
+No dangerous obstacles.
+
+No traps.
+
+No frustrating challenges.
+
+Bubu is waiting at the other end of the garden.
+
+Dudu must walk toward her.
+
+As he approaches, she notices him.
+
+Her expression changes from surprise to happiness.
+
+She begins running toward him.
+
+Trigger the final cinematic.
+
+============================================================
+19. ORIGINAL TRAP SYSTEM
+============================================================
+
+Create a reusable data-driven trap system.
+
+Support:
+
+- Trigger zones
+- Proximity activation
+- Delayed activation
+- Jump activation
+- Movement activation
+- One-time events
+- Repeatable events
+- Reset on death
+- Reset on checkpoint restart
+- Chained environmental events
+
+Possible traps:
+
+- A platform moving away from Dudu
+- A collapsing bridge
+- A mushroom launching Dudu unexpectedly
+- A disappearing cloud
+- A sign falling over
+- A platform reversing direction
+- A rolling snowball
+- A fake checkpoint
+- A fake finish sign
+- A hidden spring
+- A harmless-looking object becoming interactive
+
+Make traps funny, memorable and learnable.
+
+Do not use uncontrolled randomness for required jumps.
+
+Do not create unavoidable repeated deaths.
+
+Do not create permanent softlocks.
+
+Every challenge must have a valid route.
+
+Keep retries fast.
+
+============================================================
+20. DEATH AND RESPAWN
+============================================================
+
+Dudu has unlimited retries.
+
+There is no permanent game over.
+
+When Dudu fails:
+
+1. Temporarily disable player input.
+2. Trigger a funny character reaction.
+3. Play a short cartoon sound.
+4. Display a subtle particle effect.
+5. Increase the relevant death counters exactly once.
+6. Restore the appropriate checkpoint state.
+7. Return control to the player.
+
+Target total respawn duration:
+
+0.6–1.0 seconds.
+
+Possible funny reactions:
+
+- Dudu looks directly at the player.
+- Dudu briefly becomes dizzy.
+- Dudu closes his eyes.
+- Dudu becomes a tiny floating cloud.
+- Dudu lands on his bottom.
+- Dudu appears confused.
+- Dudu briefly sits down.
+- Dudu produces a tiny embarrassed expression.
+
+Keep all reactions cute and nonviolent.
+
+No blood.
+No gore.
+No disturbing imagery.
+
+============================================================
+21. BUBU'S DYNAMIC MESSAGES AFTER DEATHS
+============================================================
+
+THIS IS A REQUIRED SIGNATURE FEATURE.
+
+Implement a humorous and romantic messaging system where
+Bubu occasionally sends Dudu a message after repeated failures.
+
+Track:
+
+- Total lifetime deaths
+- Total deaths during the current journey
+- Deaths per level
+- Consecutive deaths since the last checkpoint
+- Previously displayed message milestones
+
+Trigger the following messages based on consecutive deaths
+within the current checkpoint section.
+
+AFTER 3 DEATHS
+
+Bubu:
+
+"Come on, baby! ❤️"
+
+Expression:
+Encouraging smile.
+
+AFTER 5 DEATHS
+
+Bubu:
+
+"I'm still waiting for you..."
+
+Expression:
+Patient and slightly worried.
+
+AFTER 10 DEATHS
+
+Bubu:
+
+"Do you need a little help? 🥺"
+
+Expression:
+Concerned and adorable.
+
+AFTER 15 DEATHS
+
+Bubu:
+
+"Maybe I should come rescue you instead."
+
+Expression:
+Playful and mischievous.
+
+AFTER 20 DEATHS
+
+Bubu:
+
+"I love you, but please hurry up. 😂"
+
+Expression:
+Laughing.
+
+AFTER 30 DEATHS
+
+Bubu:
+
+"At this point, I'm getting hungry."
+
+Expression:
+Holding a strawberry and looking impatient.
+
+AFTER 40 DEATHS
+
+Bubu:
+
+"Dudu... are you sightseeing?"
+
+Expression:
+Confused.
+
+AFTER 50 DEATHS
+
+Bubu:
+
+"Should I just send you my location?"
+
+Expression:
+Trying not to laugh.
+
+AFTER 75 DEATHS
+
+Bubu:
+
+"I could have walked home by now."
+
+Expression:
+Sitting down with folded arms.
+
+AFTER 100 DEATHS
+
+Bubu:
+
+"You're lucky you're cute."
+
+Expression:
+Blushing and smiling.
+
+MESSAGING INTERFACE:
+
+Create a small, beautiful illustrated dialogue bubble.
+
+Include:
+
+- Animated Bubu portrait
+- Small pink heart
+- Bubu's name
+- Message text
+- Expression-specific animation
+- Soft notification sound
+- Gentle entrance animation
+
+Position the message near the upper-right or another safe
+area that does not obstruct upcoming obstacles.
+
+Use:
+
+- Warm cream background
+- Bright pink accents
+- Chocolate outline
+- Rounded speech-bubble corners
+- Soft dimensional shadow
+
+Display for approximately 3–4 seconds.
+
+Allow the player to dismiss it immediately.
+
+Do not block gameplay.
+
+Do not force the player to confirm the message.
+
+Trigger each milestone once per checkpoint section.
+
+Reset the consecutive death counter when a new checkpoint
+is legitimately reached or a new level begins.
+
+Do not reset total journey deaths.
+
+Do not count manual restarts, pause actions or loading
+events as deaths.
+
+After 100 deaths, rotate additional optional messages at
+reasonable intervals without spamming the player.
+
+Include an optional setting to disable these messages.
+
+============================================================
+22. ADDITIONAL DUDU REACTIONS
+============================================================
+
+Occasionally display short Dudu reactions after failures.
+
+Examples:
+
+"Oops!"
+
+"That was personal."
+
+"Almost!"
+
+"Let's pretend that didn't happen."
+
+"She is worth it."
+
+"One more try!"
+
+"Gravity wins again."
+
+"Who designed this level?"
+
+"I definitely meant to do that."
+
+"Nobody saw that, right?"
+
+"Bubu better appreciate this."
+
+Do not display a reaction after every death.
+
+Bubu's milestone messages take priority.
+
+Avoid displaying overlapping dialogue bubbles.
+
+============================================================
+23. SPECIAL IDLE INTERACTIONS
+============================================================
+
+Add small charming interactions when the player is inactive.
+
+After 5 seconds:
+
+Dudu looks around and blinks.
+
+After 10 seconds:
+
+Dudu scratches his head.
+
+After 15 seconds:
+
+Dudu sits down.
+
+After 25 seconds:
+
+Dudu takes out a small photograph of Bubu.
+
+After 40 seconds:
+
+Dudu looks at the player.
+
+Dialogue:
+
+"Are we going or what?"
+
+After 60 seconds:
+
+Bubu sends a message:
+
+"HELLOOO? I'm still here!"
+
+These interactions must immediately end when movement resumes.
+
+Do not trigger idle interactions during cutscenes, menus,
+pause states or dangerous moving-platform situations.
+
+============================================================
+24. COLLECTIBLES AND MEMORY SYSTEM
+============================================================
+
+Implement three collectible categories.
+
+STANDARD HEARTS
+
+- 20 per gameplay level
+- 120 total
+- Bright pink illustrated hearts
+- Floating animation
+- Collection particles
+- Soft chime
+
+GOLDEN HEARTS
+
+- One per gameplay level
+- Six total
+- Hidden in optional areas
+- Golden sparkle effect
+- Special collection sound
+- Optional cosmetic rewards
+
+MEMORY ITEMS
+
+- One per gameplay level
+- Six total
+- Each represents a relationship memory
+
+The memories are:
+
+1. Picnic photograph
+2. Strawberry
+3. Love letter
+4. Snow globe
+5. Bubu's handwritten note
+6. Heart-shaped pendant
+
+Create an OUR MEMORIES screen.
+
+Display collected memories as a romantic illustrated scrapbook.
+
+Include:
+
+- Paper textures
+- Hand-drawn hearts
+- Small annotations
+- Decorative tape
+- Rounded photographs
+- Page-turning animations
+
+Support optional user-supplied personal photographs.
+
+Preserve their aspect ratios.
+
+Do not require all collectibles to complete the story.
+
+Reward exploration without forcing repetitive grinding.
+
+============================================================
+25. LEVEL SELECT — WORLD MAP
+============================================================
+
+Create an illustrated interactive world map.
+
+The seven locations should be connected by a winding dotted path.
+
+Locations:
+
+1. Flower Meadow
+2. Honey Forest
+3. Floating Islands
+4. Frozen Mountains
+5. Moonlight Forest
+6. Magical Castle
+7. Sunset Garden
+
+Use miniature illustrated representations of each environment.
+
+Dudu stands on the currently selected location.
+
+Completed levels display a small pink heart flag.
+
+Locked locations appear slightly desaturated with a small lock.
+
+Bubu appears at the final destination.
+
+Selecting an unlocked level displays:
+
+- Level number
+- Level name
+- Best completion time
+- Collected hearts
+- Golden heart status
+- Memory item status
+- Play button
+
+Animate Dudu walking between unlocked locations.
+
+Use a cohesive illustrated map.
+
+Avoid a generic grid of rectangular cards.
+
+============================================================
+26. ENDING CINEMATIC
+============================================================
+
+THIS IS THE EMOTIONAL CENTERPIECE OF THE GAME.
+
+The final reunion must feel genuinely rewarding.
+
+SCENE 1
+
+Dudu enters the flower garden.
+
+The music becomes softer.
+
+Flower petals drift through the environment.
+
+Bubu notices Dudu.
+
+Bubu:
+
+"DUDU!"
+
+Dudu:
+
+"BUBU!"
+
+SCENE 2
+
+They start running toward each other.
+
+The camera slowly moves closer.
+
+Bubu jumps into Dudu's arms.
+
+Dudu catches her.
+
+They hug.
+
+Use appropriate character articulation, body movement,
+secondary motion and contact poses.
+
+SCENE 3
+
+Dudu takes out the small flower he picked at the beginning
+of the story.
+
+The flower is slightly bent after the long journey.
+
+Bubu looks at it.
+
+She smiles.
+
+She accepts the flower and kisses Dudu's cheek.
+
+Dudu blushes.
+
+A small heart appears above them.
+
+SCENE 4
+
+They walk toward a small hill overlooking the lake.
+
+The sunset slowly transitions into nighttime.
+
+The crescent moon appears.
+
+Village lights illuminate the distant landscape.
+
+A lantern glows beside them.
+
+SCENE 5
+
+Recreate the affectionate composition of the second uploaded
+reference image using the adapted character assets.
+
+Dudu and Bubu sit together.
+
+Dudu gently places his paw on Bubu's head.
+
+Bubu rests her head against Dudu.
+
+The characters breathe naturally.
+
+Stars twinkle.
+
+Water reflects the moonlight.
+
+The camera slowly moves backward.
+
+Display the following text sequentially:
+
+"I crossed forests."
+
+"I climbed mountains."
+
+"I fell more times than I can remember."
+
+"But I would do it all again."
+
+Pause briefly.
+
+Display:
+
+"I would go through every level,
+in every world,
+just to find you."
+
+A small animated heart appears below the message.
+
+Hold the scene for several seconds.
+
+Then transition into the final statistics sequence.
+
+Allow the cinematic to be replayed.
+
+============================================================
+27. FINAL STATISTICS — YOUR JOURNEY FOR LOVE
+============================================================
+
+THIS IS A REQUIRED SIGNATURE FEATURE.
+
+After the final reunion cinematic, display a beautifully
+animated end-of-game statistics screen.
+
+Title:
+
+YOUR JOURNEY FOR LOVE
+
+Subtitle:
+
+"Look how far you came for Bubu."
+
+Keep the animated nighttime environment visible in the background.
+
+Dudu and Bubu remain together in the lower part of the scene,
+based on the affectionate pose from reference image 2.
+
+Use a warm illustrated scrapbook or storybook presentation.
+
+Avoid a generic analytics dashboard.
+
+Display the statistics with custom illustrated icons.
+
+STATISTICS:
+
+HEARTS COLLECTED
+
+Display:
+
+{actualCollectedHearts} / 120
+
+GOLDEN HEARTS
+
+Display:
+
+{actualGoldenHearts} / 6
+
+TIMES YOU FELL
+
+Display:
+
+{actualJourneyDeaths}
+
+TOTAL JUMPS
+
+Display:
+
+{actualSuccessfulJumpCount}
+
+DOUBLE JUMPS
+
+Display:
+
+{actualDoubleJumpCount}
+
+TIME SPENT SEARCHING
+
+Display:
+
+{actualActiveGameplayTime}
+
+Format as MM:SS or HH:MM:SS when necessary.
+
+WORLDS CROSSED
+
+Display:
+
+{actualCompletedWorlds} / 7
+
+MEMORIES DISCOVERED
+
+Display:
+
+{actualCollectedMemories} / 6
+
+DISTANCE TRAVELED
+
+Display the actual accumulated horizontal gameplay distance
+using consistent game-world units.
+
+MOST CHALLENGING LEVEL
+
+Display the level with the highest number of deaths.
+
+Resolve ties consistently.
+
+BEST LEVEL
+
+Display the completed gameplay level with the fewest deaths.
+
+Use completion time as a secondary tie-breaker.
+
+BUBU MESSAGES RECEIVED
+
+Display:
+
+{actualBubuMessagesReceived}
+
+All statistics must be calculated from real gameplay data.
+
+Never hardcode sample statistics into the final results.
+
+Count successful ground jumps and double jumps once each.
+
+Do not count invalid repeated inputs.
+
+Do not count movement caused by teleporting or respawning.
+
+Exclude paused time, hidden browser time, loading screens,
+cutscenes and menu time from active gameplay duration.
+
+Persist journey statistics across refreshes and Continue actions.
+
+Keep lifetime statistics separate from current journey statistics.
+
+Prevent duplicated events after scene restarts.
+
+ANIMATION SEQUENCE:
+
+1. The title appears gently.
+2. Statistics appear one by one.
+3. Each numeric value counts upward.
+4. Small illustrated icons bounce slightly.
+5. Dudu and Bubu react to selected statistics.
+
+When displaying the number of deaths, Bubu may laugh gently.
+
+Dudu becomes embarrassed.
+
+When displaying the collected hearts, Bubu hugs Dudu.
+
+Allow the player to skip the number-counting animations.
+
+After all statistics have appeared, pause briefly.
+
+Display a final romantic line separately from measured statistics:
+
+"Times I thought about giving up: 0"
+
+This is a scripted romantic statement.
+
+Pause for approximately two seconds.
+
+Then reveal:
+
+"Because it was you. ❤️"
+
+Make this the emotional peak of the statistics sequence.
+
+The music becomes warmer.
+
+Bubu kisses Dudu's cheek.
+
+Small hearts appear gently around them.
+
+Provide the following actions:
+
+- Watch Ending Again
+- Our Memories
+- View Journey Statistics
+- Play Again
+- Main Menu
+
+Preserve the completed journey summary so the player can
+view it again later.
+
+Do not show all statistics at once if the screen is too small.
+
+Use an elegant multi-page storybook layout when necessary.
+
+============================================================
+28. SPECIAL PERFECT COMPLETION ENDING
+============================================================
+
+If the player collects:
+
+- All 120 hearts
+- All six golden hearts
+- All six memory items
+
+Unlock a special optional ending.
+
+Dudu and Bubu are sitting together under the stars.
+
+Dudu opens a small illustrated memory book.
+
+They look through the memories collected during the journey.
+
+Bubu looks at Dudu.
+
+Dialogue:
+
+"You really found everything?"
+
+Dudu:
+
+"I was looking for you."
+
+Bubu hugs him.
+
+Display:
+
+"Some journeys are worth every single step."
+
+Unlock a special animated golden heart on the main menu.
+
+Keep the normal romantic ending available regardless of
+collection completion.
+
+============================================================
+29. PERSONALIZATION SYSTEM
+============================================================
+
+Create a centralized file:
+
+src/config/personalization.ts
+
+Allow customization of:
+
+- Game title
+- Subtitle
+- Dudu's displayed name
+- Bubu's displayed name
+- Player's real name
+- Partner's real name
+- Relationship anniversary
+- Opening message
+- Final romantic message
+- Personal dedication
+- Optional personal photographs
+- Optional memory descriptions
+- Optional personal soundtrack
+- Optional final secret message
+
+Example structure:
+
+export const personalization = {
+  gameTitle: "Dudu & Bubu",
+  subtitle: "A Journey for Love",
+  playerCharacter: "Dudu",
+  companionCharacter: "Bubu",
+  playerName: "",
+  partnerName: "",
+  anniversary: "",
+  enablePersonalDedication: false,
+  dedication: "",
+  secretMessage: "",
+  memoryPhotos: [],
+  customMusic: null
+};
+
+Keep optional fields hidden when empty.
+
+Do not invent personal dates or relationship information.
+
+Allow personalization without rewriting gameplay systems.
+
+Create an optional final dedication screen after the statistics.
+
+Suggested default dedication when explicitly enabled:
+
+"For the person who makes every journey worth taking."
+
+============================================================
+30. AUDIO DESIGN
+============================================================
+
+Create original background music and sound effects.
+
+Use locally bundled audio assets or carefully composed
+procedural Web Audio music.
+
+MAIN MENU
+
+- Soft romantic piano
+- Music box
+- Gentle nighttime ambience
+- Crickets
+- Quiet water sounds
+
+LEVEL 1
+
+- Cheerful acoustic melody
+- Birds
+- Soft wind
+
+LEVEL 2
+
+- Playful woodland melody
+- Gentle buzzing
+- Bouncy percussion
+
+LEVEL 3
+
+- Mischievous and playful music
+- Light wind effects
+
+LEVEL 4
+
+- Winter bells
+- Piano
+- Soft snow ambience
+
+LEVEL 5
+
+- Emotional piano
+- Magical atmospheric sounds
+- Nighttime ambience
+
+LEVEL 6
+
+- Faster adventure music
+- Rhythmic percussion
+- Increasing musical tension
+
+LEVEL 7
+
+- Soft romantic piano
+- Gentle strings
+- Warm atmospheric sounds
+
+ENDING
+
+- Emotional piano melody
+- Soft strings
+- Gentle music box
+- A memorable original romantic musical theme
+
+SOUND EFFECTS:
+
+- Jump
+- Double jump
+- Landing
+- Footsteps
+- Mushroom bounce
+- Heart collection
+- Golden heart collection
+- Memory collection
+- Checkpoint activation
+- Death
+- Respawn
+- Breaking platform
+- Button hover
+- Button press
+- Bubu message notification
+- Character surprise
+- Character laughter
+- Hug
+- Kiss
+- Final statistics counting
+- Level completion
+
+Respect browser autoplay restrictions.
+
+Initialize audio after the first valid interaction.
+
+Avoid harsh sounds and repetitive unpleasant effects.
+
+Use smooth audio transitions.
+
+Remember all audio preferences.
+
+============================================================
+31. PAUSE MENU AND SETTINGS
+============================================================
+
+Pause gameplay physics, active timers, traps and appropriate
+audio when the pause menu is open.
+
+PAUSE MENU:
+
+- Resume
+- Restart Checkpoint
+- Restart Level
+- Settings
+- Level Select
+- Main Menu
+
+Create an illustrated pause menu using a soft cream background,
+pink details, rounded corners and a small sleeping Dudu.
+
+SETTINGS:
+
+- Master volume
+- Music volume
+- Sound effects volume
+- Fullscreen
+- Reduced motion
+- Camera shake
+- Visual quality
+- Touch controls
+- Bubu messages
+- Language
+- Reset progress
+
+Require confirmation before resetting progress.
+
+Automatically pause gameplay when the browser tab becomes hidden.
+
+Do not resume until the player is ready.
+
+============================================================
+32. LANGUAGE SUPPORT
+============================================================
+
+Implement:
+
+- English
+- Albanian
+
+Default language:
+
+English.
+
+Store all player-facing text in translation dictionaries.
+
+Translate:
+
+- Main menu
+- Settings
+- Level names
+- Tutorial prompts
+- Dialogue
+- Bubu messages
+- Dudu reactions
+- Statistics
+- Ending cinematic
+- Memory descriptions
+- Personal dedication interface
+
+Support ë and ç properly.
+
+ALBANIAN BUBU MESSAGE EXAMPLES:
+
+3 deaths:
+"Hajde, zemër! ❤️"
+
+5 deaths:
+"Po të pres akoma..."
+
+10 deaths:
+"Të duhet pak ndihmë? 🥺"
+
+15 deaths:
+"Mos duhet të vij unë të të shpëtoj ty?"
+
+20 deaths:
+"Të dua, por të lutem nxito pak. 😂"
+
+30 deaths:
+"Tani më mori edhe uria."
+
+40 deaths:
+"Dudu... ke dalë për shëtitje?"
+
+50 deaths:
+"Ta dërgoj vendndodhjen?"
+
+75 deaths:
+"Do të kisha ardhur vetë në këmbë deri tani."
+
+100 deaths:
+"Ke fat që je kaq i lezetshëm."
+
+ALBANIAN ENDING:
+
+"Kalova pyje."
+
+"Ngjita male."
+
+"U rrëzova më shumë herë nga sa mbaj mend."
+
+"Por do ta bëja përsëri."
+
+"Do të kaloja çdo nivel,
+në çdo botë,
+vetëm për të të gjetur ty."
+
+FINAL STATISTICS MESSAGE:
+
+"Sa herë mendova të dorëzohesha: 0"
+
+"Sepse ishe ti. ❤️"
+
+============================================================
+33. SAVE AND PROGRESSION SYSTEM
+============================================================
+
+Use versioned LocalStorage data.
+
+Persist:
+
+- Current level
+- Current checkpoint
+- Completed levels
+- Unlocked levels
+- Standard heart IDs
+- Golden heart IDs
+- Memory item IDs
+- Total lifetime deaths
+- Current journey deaths
+- Per-level deaths
+- Consecutive checkpoint deaths
+- Total jumps
+- Double jumps
+- Active gameplay duration
+- Distance traveled
+- Best completion times
+- Bubu message milestones
+- Messages received
+- Completed journey summary
+- Perfect ending status
+- Audio settings
+- Language
+- Accessibility preferences
+
+Save immediately after important gameplay events.
+
+Avoid writing to LocalStorage every frame.
+
+Handle missing and corrupted save data gracefully.
+
+Preserve the previous completed journey summary when starting
+a new journey unless the user explicitly resets all data.
+
+Starting a new game must require confirmation when active
+progress exists.
+
+============================================================
+34. PROJECT STRUCTURE
+============================================================
+
+Organize the codebase into reusable systems.
+
+Suggested architecture:
+
+src/
+  App.tsx
+  main.tsx
+
+  config/
+    gameConfig.ts
+    physicsConfig.ts
+    characterConfig.ts
+    visualTokens.ts
+    personalization.ts
+    messageMilestones.ts
+
+  game/
+    Game.ts
+
+    scenes/
+      BootScene.ts
+      PreloadScene.ts
+      MainMenuScene.ts
+      IntroScene.ts
+      WorldMapScene.ts
+      GameplayScene.ts
+      HUDScene.ts
+      PauseScene.ts
+      SettingsScene.ts
+      CollectionScene.ts
+      LevelCompleteScene.ts
+      EndingScene.ts
+      StatisticsScene.ts
+      PerfectEndingScene.ts
+      DedicationScene.ts
+
+    characters/
+      Dudu.ts
+      Bubu.ts
+      CharacterAnimator.ts
+      CharacterExpressions.ts
+      CharacterRig.ts
+
+    entities/
+      Enemy.ts
+      Collectible.ts
+      Checkpoint.ts
+      InteractiveObject.ts
+
+    platforms/
+      StaticPlatform.ts
+      MovingPlatform.ts
+      FallingPlatform.ts
+      DisappearingPlatform.ts
+      BouncePlatform.ts
+      IcePlatform.ts
+
+    systems/
+      InputSystem.ts
+      MovementSystem.ts
+      AnimationSystem.ts
+      TrapSystem.ts
+      DialogueSystem.ts
+      BubuMessageSystem.ts
+      IdleInteractionSystem.ts
+      StatisticsSystem.ts
+      ParticleSystem.ts
+      AudioSystem.ts
+      SaveSystem.ts
+      CameraSystem.ts
+      ProgressionSystem.ts
+      LocalizationSystem.ts
+      CinematicSystem.ts
+
+    levels/
+      level1.ts
+      level2.ts
+      level3.ts
+      level4.ts
+      level5.ts
+      level6.ts
+      level7.ts
+
+    art/
+      DuduArt.ts
+      BubuArt.ts
+      EnvironmentArt.ts
+      PlatformArt.ts
+      CollectibleArt.ts
+      InterfaceArt.ts
+      EffectsArt.ts
+
+    types/
+      gameTypes.ts
+      levelTypes.ts
+      saveTypes.ts
+      statisticsTypes.ts
+
+  locales/
+    en.ts
+    sq.ts
+
+  styles/
+    global.css
+
+public/
+  assets/
+    characters/
+      dudu/
+      bubu/
+    environments/
+    platforms/
+    collectibles/
+    interface/
+    audio/
+    memories/
+    fonts/
+
+Adapt this structure to the existing project when necessary.
+
+Do not place the entire game inside App.tsx.
+
+Do not duplicate movement logic across levels.
+
+Use centralized configuration and shared reusable components.
+
+============================================================
+35. PERFORMANCE AND OPTIMIZATION
+============================================================
+
+Target smooth 60 FPS gameplay on capable desktop and mobile
+devices.
+
+Implement:
+
+- Texture caching
+- Sprite reuse
+- Object pooling
+- Camera-based culling
+- Efficient collision groups
+- Optimized particle counts
+- Appropriate texture sizes
+- Responsive rendering resolution
+- Device quality settings
+- Proper scene cleanup
+- Proper audio cleanup
+
+Avoid regenerating detailed character textures every frame.
+
+Cache static environment artwork.
+
+Use articulated animation or sprite sheets efficiently.
+
+Avoid unnecessary memory allocations during gameplay.
+
+Repeatedly restarting a level must not create duplicate
+objects, listeners, sounds or timers.
+
+Build an illustrated loading screen containing:
+
+- Animated walking Dudu
+- Small floating hearts
+- Real loading progress
+- A rounded illustrated progress bar
+
+============================================================
+36. DEVELOPER TOOLS
+============================================================
+
+Create a development-only configuration:
+
+DEBUG_MODE = false
+
+When enabled, provide:
+
+- Collision visualization
+- Player hitbox
+- FPS counter
+- Camera boundaries
+- Player coordinates
+- Player velocity
+- Grounded state
+- Checkpoint information
+- Trap trigger visualization
+- Level switching
+- Invincibility
+- Checkpoint selection
+- Death milestone testing
+- Bubu message testing
+- Character expression preview
+- Statistics preview
+- Ending cinematic preview
+
+Keep all debug functionality disabled during normal gameplay.
+
+Debug testing must not modify real player progression or
+statistics.
+
+============================================================
+37. VISUAL QUALITY ASSURANCE
+============================================================
+
+Before considering the visual implementation complete,
+compare the rendered game with BOTH supplied reference images.
+
+Inspect:
+
+- Dudu's silhouette
+- Bubu's silhouette
+- Facial proportions
+- Eyes
+- Mouths
+- Cheek placement
+- Body proportions
+- Character colors
+- Animation consistency
+- HUD positioning
+- Button proportions
+- Platform composition
+- Environmental richness
+- Color vibrancy
+- Main menu composition
+- Character visibility
+- Readability
+- Mobile controls
+
+Specifically verify that:
+
+1. Dudu does not look like a generic teddy bear.
+2. Bubu does not look like a generic realistic panda.
+3. Both characters retain the identity of reference image 2.
+4. The gameplay composition resembles reference image 1.
+5. The new color palette feels visibly more vibrant.
+6. Platforms have appropriate texture and dimensional detail.
+7. The HUD remains small, attractive and readable.
+8. The environment has depth.
+9. The game does not resemble a generic website.
+10. The character artwork remains consistent across scenes.
+
+When browser screenshot tools are available, capture and inspect
+the actual rendered output.
+
+Do not claim visual verification if screenshots cannot be inspected.
+
+Improve any obvious visual discrepancies before declaring
+the visual design complete.
+
+============================================================
+38. FUNCTIONAL TESTING
+============================================================
+
+Verify the following:
+
+- The application builds successfully.
+- No blank screen appears.
+- No missing textures appear.
+- No runtime exceptions occur.
+- Main menu actions function.
+- PLAY starts a new journey.
+- CONTINUE restores saved progress.
+- Opening cinematic works.
+- Dudu moves correctly.
+- Jumping and double jumping work.
+- Movement remains responsive.
+- Touch controls support multitouch.
+- Camera tracking functions correctly.
+- Platform collisions work.
+- Moving platforms transport Dudu correctly.
+- All mandatory jumps are reachable.
+- Traps reset correctly.
+- Deaths are counted exactly once.
+- Checkpoints work.
+- Bubu messages trigger at the specified milestones.
+- Messages do not repeat incorrectly.
+- Idle interactions are cancellable.
+- Hearts cannot be collected repeatedly for duplicate credit.
+- Golden hearts persist correctly.
+- Memory items persist correctly.
+- All seven levels are playable.
+- The final cinematic works.
+- Statistics use actual gameplay data.
+- The perfect completion ending unlocks correctly.
+- Localization updates correctly.
+- Pause and resume work.
+- Settings persist.
+- Refreshing restores the saved journey.
+- Starting a new journey resets the correct counters.
+- Replaying the ending does not duplicate statistics.
+
+Run available TypeScript checks and production build checks.
+
+Perform automated tests for:
+
+- Save data serialization
+- Death counting
+- Message milestone triggering
+- Collectible uniqueness
+- Level progression
+- Statistics calculation
+- Completion conditions
+
+Validate platform distances using actual movement physics.
+
+Test representative moving-platform sequences when runtime
+testing is available.
+
+Fix discovered issues.
+
+Report honestly which checks were completed.
+
+============================================================
+39. IMPLEMENTATION STRATEGY
+============================================================
+
+Implement this project in controlled phases.
+
+PHASE 1 — FOUNDATION
+
+- Inspect existing project
+- Inspect both uploaded references
+- Configure Phaser
+- Configure responsive rendering
+- Establish architecture
+- Create centralized design tokens
+- Create asset management
+
+PHASE 2 — CHARACTER IDENTITY
+
+- Adapt Dudu from reference image 2
+- Adapt Bubu from reference image 2
+- Create character assets
+- Create animation states
+- Create facial expressions
+- Establish consistent character rendering
+
+This phase is a major visual priority.
+
+PHASE 3 — VISUAL GAMEPLAY FOUNDATION
+
+- Build the HUD based on reference image 1
+- Build detailed vibrant gameplay environments
+- Implement platforms
+- Implement movement
+- Implement physics
+- Implement camera behavior
+- Implement touch controls
+
+PHASE 4 — FIRST PLAYABLE EXPERIENCE
+
+- Animated main menu
+- Opening cinematic
+- Fully playable Level 1
+- Fully playable Level 2
+- Checkpoints
+- Hearts
+- Basic traps
+
+PHASE 5 — SIGNATURE SYSTEMS
+
+- Dynamic Bubu messages
+- Dudu reactions
+- Idle interactions
+- Statistics tracking
+- Memory collection
+- Progression
+- Save system
+
+PHASE 6 — COMPLETE GAMEPLAY
+
+- Level 3
+- Level 4
+- Level 5
+- Level 6
+- Level 7
+- Unique mechanics
+- Environmental puzzles
+- Difficulty progression
+
+PHASE 7 — EMOTIONAL EXPERIENCE
+
+- Final reunion
+- Nighttime cinematic
+- Final statistics
+- Romantic closing message
+- Perfect completion ending
+- Personal dedication
+- Memory scrapbook
+
+PHASE 8 — FINAL POLISH
+
+- Audio production
+- Localization
+- Responsive optimization
+- Performance optimization
+- Functional testing
+- Visual comparison with references
+- Bug fixing
+
+Proceed through all phases within the available execution budget.
+
+Maintain a working application throughout development.
+
+If execution limits prevent completing every phase in one run,
+preserve the working implementation and clearly identify the
+remaining work.
+
+Do not sacrifice character quality to create additional levels
+faster.
+
+Do not replace unfinished systems with nonfunctional buttons.
+
+Do not remove previously completed features during later phases.
+
+============================================================
+40. NON-NEGOTIABLE FINAL QUALITY REQUIREMENTS
+============================================================
+
+The final game must have:
+
+- Recognizable Dudu and Bubu adapted from the supplied artwork
+- A vibrant illustrated visual identity
+- Gameplay composition inspired by reference image 1
+- Emotional character presentation inspired by reference image 2
+- Responsive movement
+- Satisfying jumping mechanics
+- Seven distinct environments
+- Funny unexpected traps
+- Working checkpoint progression
+- Dynamic Bubu messages
+- Expressive character reactions
+- Real gameplay statistics
+- A beautiful romantic ending
+- A meaningful final statistics sequence
+- Albanian and English language support
+- Responsive desktop and mobile controls
+- Persistent progression
+- A polished main menu
+- A cohesive visual experience
+
+The project should feel like a game someone would genuinely
+want to play, share and remember.
+
+Every important interaction should have visual feedback.
+
+Every character should feel alive.
+
+Every environment should have personality.
+
+Every level should bring Dudu closer to Bubu.
+
+The final emotional message must remain:
+
+"Times I thought about giving up: 0"
+
+"Because it was you. ❤️"
+
+Begin implementation now.
+
+Do not respond with only a plan.
+
+Build the working game.
+
+At the end, provide a concise implementation report containing:
+
+- Completed features
+- Character artwork implementation
+- Completed levels
+- Reference image fidelity
+- Build results
+- Functional tests performed
+- Remaining limitations
+- Any missing assets
+- Recommended next development phase

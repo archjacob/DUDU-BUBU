@@ -1,0 +1,8 @@
+{
+  "name": "The Journey to My Love",
+  "description": "Every jump brings me closer to you. A hand-illustrated 2D romantic adventure platformer starring Dudu & Bubu across 7 magical worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

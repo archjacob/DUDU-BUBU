@@ -1,0 +1,1655 @@
+You are a senior game developer, creative director, 2D game artist,
+gameplay engineer, level designer and animation specialist.
+
+Your task is to build a complete, polished, fully playable,
+production-quality 2D romantic adventure platformer called:
+
+"THE JOURNEY TO MY LOVE"
+
+Tagline:
+"Every jump brings me closer to you."
+
+This is an actual browser-based video game.
+
+Build the complete working application directly inside the current
+Google AI Studio project.
+
+Do not simply describe how to build it.
+Do not generate a landing page for the game.
+Do not create a static UI prototype.
+Do not stop at a development plan.
+
+Implement the game, its physics, animations, levels, interactions,
+audio, progression, menus and ending sequence.
+
+The final result must feel like a professionally designed indie game
+with a strong emotional identity, charming visuals and addictive
+gameplay.
+
+========================================================
+1. CORE GAME CONCEPT
+========================================================
+
+Create an original 2D side-scrolling adventure platformer combining:
+
+- Precision platforming
+- Romantic storytelling
+- Cute cartoon aesthetics
+- Unexpected environmental traps
+- Light rage-game mechanics
+- Puzzle-solving
+- Emotional progression
+- Funny character reactions
+- Collectibles
+- Replayability
+
+The player controls a small, lovable bear who must travel across
+different worlds to rescue his beloved companion.
+
+The game should initially appear innocent, peaceful and easy.
+
+As the player progresses, introduce increasingly clever obstacles,
+unexpected traps and challenging platforming sequences.
+
+Some platforms may suddenly disappear.
+Some obstacles may behave differently than expected.
+Some apparently safe areas may contain surprises.
+
+Make the game funny, challenging and rewarding.
+
+The difficulty should encourage the player to say:
+
+"Okay, just one more try."
+
+Create entirely original characters, environments, level layouts,
+visual assets, music and obstacle sequences.
+
+========================================================
+2. TECHNOLOGY STACK
+========================================================
+
+Use:
+
+- React
+- TypeScript
+- Phaser 3
+- HTML5 Canvas
+- Phaser Arcade Physics
+- CSS for surrounding interfaces when necessary
+- LocalStorage for game progression and settings
+- Web Audio API or locally bundled audio assets
+- Vite when compatible with the existing project
+
+Use stable, mutually compatible dependencies.
+
+The game must run directly in the Google AI Studio preview.
+
+No external backend is required.
+No authentication is required.
+No database is required.
+No Gemini API calls are required during gameplay.
+No paid APIs.
+No external services required for core gameplay.
+
+Bundle all essential assets locally.
+
+Use React for application lifecycle and optional HTML interfaces.
+Use Phaser for gameplay, rendering, physics, cameras and scenes.
+
+Prevent duplicate Phaser instances when React components remount.
+
+Correctly destroy game instances, listeners, timers and audio
+resources when necessary.
+
+The application must launch successfully without runtime errors.
+
+========================================================
+3. GAME CHARACTERS
+========================================================
+
+Create two original, expressive cartoon bear characters.
+
+MAIN CHARACTER — MILO
+
+A small cinnamon-colored bear with:
+
+- Soft rounded silhouette
+- Small rounded ears
+- Cream-colored muzzle
+- Tiny expressive eyes
+- Subtle rosy cheeks
+- Short legs
+- Small paws
+- A distinctive red scarf
+- A playful and determined personality
+
+His personality should be brave, slightly clumsy, affectionate
+and unintentionally funny.
+
+COMPANION — LUNA
+
+A small cream-colored bear with:
+
+- Soft rounded silhouette
+- Small ears
+- Expressive eyes
+- Gentle smile
+- Soft pink cheeks
+- A distinctive lavender flower accessory
+- A small heart-shaped pendant
+- A sweet and playful personality
+
+Both characters must share a consistent visual language while
+remaining visually distinct.
+
+Keep character names, textures, sprite sheets, dimensions,
+animation definitions and collision boxes configurable in a
+centralized character configuration file.
+
+Avoid hardcoding character-specific information throughout the
+game engine.
+
+The character system must support replacing the artwork with
+user-supplied sprite sheets in the future without rewriting
+gameplay mechanics.
+
+========================================================
+4. CHARACTER ANIMATION SYSTEM
+========================================================
+
+Implement smooth, expressive character animations.
+
+MAIN CHARACTER ANIMATIONS:
+
+- Idle breathing
+- Natural blinking
+- Looking around
+- Walking
+- Running
+- Jump anticipation
+- Jump ascending
+- Jump apex
+- Falling
+- Double jumping
+- Landing
+- Hard landing
+- Sliding
+- Pushing
+- Collecting a heart
+- Being surprised
+- Taking damage
+- Funny defeat
+- Respawning
+- Celebrating
+- Waving
+- Hugging
+
+COMPANION ANIMATIONS:
+
+- Idle breathing
+- Blinking
+- Waving
+- Waiting
+- Looking worried
+- Jumping with excitement
+- Running
+- Hugging
+- Happy crying
+- Blowing a kiss
+
+Use appropriate animation principles:
+
+- Squash and stretch
+- Anticipation
+- Follow-through
+- Secondary motion
+- Smooth easing
+- Subtle overlapping motion
+
+The scarf should react naturally to movement.
+
+The ears should have subtle secondary movement.
+
+Character animation must respond to actual velocity, grounded
+state, direction and gameplay events.
+
+Avoid sliding feet, floating characters and unnatural rotations.
+
+Use locally generated original vector artwork, detailed sprite
+sheets or carefully designed procedural character artwork.
+
+Do not use emojis as game characters.
+
+Do not represent the characters as simple circles or rectangles.
+
+========================================================
+5. ART DIRECTION
+========================================================
+
+Create a beautiful, original hand-illustrated 2D cartoon world.
+
+The visual style should feel:
+
+- Cute
+- Cozy
+- Warm
+- Romantic
+- Playful
+- Soft
+- Expressive
+- Carefully illustrated
+- Professionally art-directed
+
+Use clean organic outlines, subtle shading, soft highlights,
+rounded silhouettes and consistent illustration quality.
+
+Avoid generic AI-generated website aesthetics.
+
+Avoid excessive gradients, glassmorphism, dashboard cards,
+corporate UI elements and unnecessary interface decorations.
+
+The game should look like a real illustrated video game.
+
+BASE COLOR PALETTE
+
+Warm cream: #FFF6E9
+Soft pink: #FFB6C8
+Rose: #F47C98
+Coral red: #EF606F
+Cinnamon brown: #AC704A
+Dark chocolate: #51372C
+Sky blue: #A8DDF5
+Grass green: #93CD83
+Deep green: #4D9266
+Soft yellow: #FFE49A
+Lavender: #C9B5EF
+
+Adapt the palette naturally to each environment.
+
+Use dark warm outlines instead of harsh pure black outlines.
+
+Every environment must contain visual depth.
+
+Implement multiple parallax layers:
+
+1. Atmospheric sky
+2. Distant clouds
+3. Distant mountains or scenery
+4. Midground trees and buildings
+5. Gameplay platforms
+6. Foreground vegetation and decorative objects
+7. Ambient particles
+
+Add environmental details such as:
+
+- Moving clouds
+- Swaying grass
+- Small flowers
+- Butterflies
+- Floating pollen
+- Falling leaves
+- Fireflies
+- Drifting snow
+- Small birds
+- Water ripples
+- Soft environmental shadows
+
+Decorative objects must never make gameplay difficult to read.
+
+========================================================
+6. GAME RESOLUTION AND CAMERA
+========================================================
+
+Use a 16:9 logical gameplay viewport.
+
+Recommended base resolution:
+
+1280 × 720
+
+Scale responsively to fit the available screen.
+
+Support:
+
+- Desktop computers
+- Laptops
+- Tablets
+- Android phones
+- iPhones
+- Landscape mobile orientation
+- Fullscreen gameplay
+
+Maintain correct aspect ratio.
+
+Never stretch the game artwork.
+
+Use a responsive scaling configuration with appropriate
+letterboxing when necessary.
+
+On portrait mobile devices, display a beautifully illustrated
+rotate-device suggestion with an option to continue playing.
+
+Implement a smooth side-scrolling camera.
+
+Camera requirements:
+
+- Smooth horizontal following
+- Small forward look-ahead based on player direction
+- Controlled vertical tracking
+- Camera dead zone
+- Proper world boundaries
+- Subtle landing feedback
+- Optional subtle camera shake
+- Smooth transitions between areas
+
+The camera must never hide an obstacle the player needs to see
+to complete a normal jump.
+
+Avoid excessive shaking or motion sickness.
+
+========================================================
+7. MAIN MENU
+========================================================
+
+Create a full-screen animated main menu.
+
+The background should show a beautiful grassy hill, moving clouds,
+distant mountains, flowers and a cozy sunset atmosphere.
+
+The main character sits on the left side of the hill, holding
+a small flower and looking toward the horizon.
+
+The companion appears in the distance near a small cottage.
+
+Add subtle animated hearts and butterflies.
+
+Place the game title prominently in custom, rounded,
+hand-illustrated typography.
+
+THE JOURNEY
+TO MY LOVE
+
+Below the title:
+
+"Every jump brings me closer to you."
+
+Main menu actions:
+
+- PLAY
+- CONTINUE
+- LEVEL SELECT
+- SETTINGS
+- CREDITS
+
+The PLAY button should be the primary visual element.
+
+Buttons should feel like physical illustrated game buttons with:
+
+- Rounded organic shapes
+- Soft dimensional shading
+- Warm outlines
+- Hover animations
+- Press animations
+- Sound feedback
+- Touch feedback
+
+Do not use standard browser buttons.
+
+Do not display website navigation, headers or footers.
+
+The entire screen should belong to the game.
+
+If a saved game exists, enable CONTINUE.
+
+Starting a new game must not accidentally erase existing progress
+without confirmation.
+
+========================================================
+8. OPENING STORY
+========================================================
+
+Create a short animated opening cinematic lasting approximately
+15–20 seconds.
+
+SCENE 1
+
+The two bears are enjoying a picnic on a grassy hill.
+
+They are laughing, eating strawberries and watching butterflies.
+
+SCENE 2
+
+The main character notices a beautiful flower and walks away
+to pick it for his companion.
+
+SCENE 3
+
+A playful magical wind suddenly lifts the companion's picnic
+umbrella and carries her far across the landscape.
+
+She disappears into the distance.
+
+SCENE 4
+
+The main character turns around, holding the flower.
+
+He looks confused.
+
+His expression changes from surprise to determination.
+
+SCENE 5
+
+He ties his scarf, looks toward the distant mountains and starts
+running.
+
+Display:
+
+"Wait for me. I'm coming!"
+
+Transition seamlessly into Level 1.
+
+Implement the cinematic using actual animated game objects,
+camera movement, character animations and environmental effects.
+
+Include a discreet SKIP button.
+
+========================================================
+9. PLAYER CONTROLS
+========================================================
+
+DESKTOP
+
+A / Left Arrow:
+Move left.
+
+D / Right Arrow:
+Move right.
+
+W / Up Arrow / Space:
+Jump.
+
+Press jump again while airborne:
+Double jump.
+
+Shift:
+Run.
+
+E:
+Interact.
+
+R:
+Restart from checkpoint.
+
+Escape:
+Pause / Resume.
+
+M:
+Mute / Unmute.
+
+F:
+Enter / Exit fullscreen when supported.
+
+MOBILE
+
+Display touch controls only when appropriate.
+
+Bottom-left:
+
+- Left movement button
+- Right movement button
+
+Bottom-right:
+
+- Large jump button
+- Smaller interact button when required
+
+Provide automatic running on touch devices where appropriate.
+
+Support simultaneous movement and jumping.
+
+Implement proper multitouch handling.
+
+Controls must be responsive, comfortable and large enough for
+thumb interaction.
+
+Use translucent illustrated controls that integrate naturally
+with the game's visual identity.
+
+Prevent accidental browser scrolling and zooming during gameplay.
+
+Support mobile safe areas.
+
+========================================================
+10. PHYSICS AND GAME FEEL
+========================================================
+
+The most important technical priority is satisfying movement.
+
+The player must feel responsive, predictable and enjoyable
+to control.
+
+Implement:
+
+- Horizontal acceleration
+- Horizontal deceleration
+- Air control
+- Variable jump height
+- Double jump
+- Coyote time
+- Jump buffering
+- Maximum falling velocity
+- Reliable ground detection
+- One-way platforms
+- Moving platform attachment
+- Consistent collision detection
+- Checkpoint respawning
+- Short respawn protection where appropriate
+
+Suggested starting values for a 1280 × 720 logical viewport:
+
+Gravity: 1500 px/s²
+Walking speed: 240 px/s
+Running speed: 340 px/s
+Jump velocity: -600 px/s
+Double jump velocity: -520 px/s
+Maximum falling velocity: 900 px/s
+Coyote time: 120 ms
+Jump buffer: 150 ms
+
+Tune these values after testing.
+
+Releasing the jump button early should produce a shorter jump.
+
+Holding the jump button should produce a higher jump.
+
+Add subtle dust particles when running and landing.
+
+Add a small visual burst during double jump.
+
+Use a heart-shaped particle trail during special moments.
+
+The player's collision box should be slightly smaller than
+the visible character artwork.
+
+Never make the player die because of decorative ears, scarf
+or other nonessential visual details.
+
+Movement must remain consistent across different frame rates.
+
+========================================================
+11. LEVEL STRUCTURE
+========================================================
+
+Create 7 complete, visually distinct, fully playable levels.
+
+Each level must include:
+
+- A unique environment
+- A unique gameplay mechanic
+- A clear beginning
+- A clear ending
+- Multiple platforming challenges
+- At least one checkpoint
+- Collectible hearts
+- One hidden special collectible
+- A short narrative moment
+- Increasing difficulty
+- An original music atmosphere
+
+Each level should contain multiple connected gameplay sections.
+
+Do not create seven short copies of the same level.
+
+Design every level by hand through structured level data.
+
+Target an initial complete playthrough of approximately
+15–30 minutes, depending on player skill and retries.
+
+========================================================
+LEVEL 1 — THE FIRST STEP
+========================================================
+
+Environment:
+
+A sunny meadow filled with flowers, butterflies, wooden fences,
+small streams and distant cottages.
+
+Difficulty:
+Very easy.
+
+Purpose:
+Teach movement and jumping through gameplay.
+
+Introduce:
+
+- Walking
+- Jumping
+- Double jumping
+- Collecting hearts
+- Small gaps
+- Wooden platforms
+- A simple moving platform
+- The first checkpoint
+
+Include a funny surprise near the end where an apparently stable
+wooden bridge gently collapses after the player crosses it.
+
+Display small contextual tutorial prompts.
+
+Avoid long text instructions.
+
+At the end, the player discovers a lavender flower left behind
+by his companion.
+
+Dialogue:
+
+"She was here!"
+
+========================================================
+LEVEL 2 — HONEY TROUBLE
+========================================================
+
+Environment:
+
+A warm woodland forest with giant trees, beehives, honey,
+mushrooms and treehouses.
+
+Difficulty:
+Easy to medium.
+
+Introduce:
+
+- Bouncing mushrooms
+- Moving tree branches
+- Patrolling bees
+- Falling honey drops
+- Sticky surfaces
+- Collapsing wooden platforms
+
+Add a humorous moment where the main character accidentally
+disturbs a beehive and must escape a short bee chase.
+
+Include a hidden area behind a large tree.
+
+End dialogue:
+
+"Next time, I'm bringing snacks."
+
+========================================================
+LEVEL 3 — TRUST NOTHING
+========================================================
+
+Environment:
+
+Floating grassy islands above soft clouds and a distant
+waterfall landscape.
+
+Difficulty:
+Medium.
+
+Introduce unexpected platforming mechanics:
+
+- Disappearing platforms
+- Platforms that move away when approached
+- Fake platforms
+- Hidden springboards
+- Reversing moving platforms
+- Falling clouds
+- Unexpected environmental reactions
+
+Create several memorable, funny surprises.
+
+Every surprise must be recoverable through learning and skill.
+
+Do not rely on random unavoidable deaths.
+
+Introduce a deliberately suspicious sign that says:
+
+"Definitely safe."
+
+The platform next to it should behave unexpectedly.
+
+Keep respawns fast and checkpoints fair.
+
+End dialogue:
+
+"I have trust issues now."
+
+========================================================
+LEVEL 4 — FROZEN HEARTS
+========================================================
+
+Environment:
+
+Snow-covered mountains, pine trees, frozen lakes, cozy cabins
+and softly falling snow.
+
+Difficulty:
+Medium to hard.
+
+Introduce:
+
+- Slippery ice physics
+- Breaking ice
+- Falling icicles
+- Wind gusts
+- Snowball obstacles
+- Sliding slopes
+- Timed ice platforms
+
+Add visible environmental warnings before major hazards.
+
+Include a short section where the player slides down a mountain
+while avoiding obstacles.
+
+The main character should occasionally shiver during idle
+animations.
+
+End dialogue:
+
+"Even the cold can't stop me."
+
+========================================================
+LEVEL 5 — WHERE ARE YOU?
+========================================================
+
+Environment:
+
+A magical nighttime forest with glowing mushrooms, moonlight,
+fireflies and mysterious ancient trees.
+
+Difficulty:
+Hard.
+
+Introduce:
+
+- Limited visibility
+- Fireflies that reveal the path
+- Moving lanterns
+- Temporary light platforms
+- Switches
+- Small environmental puzzles
+- Hidden paths
+- Timed gates
+
+Keep the atmosphere mysterious and beautiful.
+
+Do not introduce horror, gore or frightening imagery.
+
+Include a quiet emotional moment where the player discovers
+a small handwritten note.
+
+The note reads:
+
+"I knew you would come."
+
+Allow the player to collect and keep this note.
+
+========================================================
+LEVEL 6 — THE LAST JUMP
+========================================================
+
+Environment:
+
+An abandoned, magical hilltop castle with stone bridges,
+clockwork mechanisms, floating lanterns and moving towers.
+
+Difficulty:
+Hard to very hard.
+
+Combine mechanics learned in previous levels.
+
+Introduce:
+
+- Rotating obstacles
+- Timed stone platforms
+- Mechanical gates
+- Collapsing staircases
+- Moving walls
+- Pendulum obstacles
+- Precision jumping
+- A final escape sequence
+
+Create a climactic platforming section.
+
+The player should occasionally see his companion in the distance
+through castle windows.
+
+Use these moments to strengthen emotional motivation.
+
+Place a checkpoint before the final challenge.
+
+The final challenge must be demanding but physically possible.
+
+End this level with a dramatic jump toward a glowing exit.
+
+========================================================
+LEVEL 7 — FINALLY TOGETHER
+========================================================
+
+Environment:
+
+A magical flower garden above the clouds during sunset.
+
+Difficulty:
+Relaxing.
+
+No dangerous obstacles.
+
+The background features:
+
+- Pink and orange skies
+- Floating flower petals
+- Warm sunlight
+- Soft clouds
+- A small wooden bridge
+- A hill covered in flowers
+- A distant cottage
+
+The companion is waiting at the other end of the garden.
+
+Allow the player to walk toward her.
+
+As the player gets closer, she notices him and begins running
+toward him.
+
+Trigger the final cinematic.
+
+========================================================
+12. TRAP AND SURPRISE SYSTEM
+========================================================
+
+Create a reusable, data-driven environmental trap system.
+
+Support:
+
+- Trigger zones
+- Delayed activation
+- Movement activation
+- Proximity activation
+- Jump activation
+- One-time activation
+- Repeatable activation
+- Reset on death
+- Reset on checkpoint restart
+- Chained environmental events
+
+Possible trap behaviors include:
+
+- A platform moving slightly away
+- A bridge collapsing
+- A harmless-looking flower releasing a spring
+- A cloud disappearing
+- A platform changing direction
+- A sign falling over
+- A mushroom launching the player unexpectedly
+- A rolling object entering the scene
+- A fake finish sign revealing another short challenge
+
+Keep these surprises funny and memorable.
+
+Do not copy existing game levels or obstacle sequences.
+
+Every challenge must have a valid solution.
+
+Do not use uncontrolled randomness for critical jumps.
+
+Avoid softlocks.
+
+Avoid impossible jumps.
+
+Avoid trapping the player permanently.
+
+Make repeated attempts deterministic whenever necessary.
+
+========================================================
+13. COLLECTIBLES AND PROGRESSION
+========================================================
+
+Each gameplay level contains:
+
+- 20 collectible hearts
+- 1 hidden golden heart
+- 1 special memory item
+
+Standard hearts contribute to the player's collection score.
+
+Golden hearts unlock optional cosmetic rewards.
+
+Memory items reveal small pieces of the relationship story.
+
+Examples:
+
+- A flower
+- A picnic photograph
+- A handwritten letter
+- A small scarf
+- A heart-shaped pendant
+- A strawberry
+
+Implement a collection screen accessible from the level map.
+
+Show collected items as charming illustrated objects.
+
+Do not require every collectible to complete the main story.
+
+Reward exploration without forcing unnecessary grinding.
+
+Track:
+
+- Completed levels
+- Unlocked levels
+- Collected hearts
+- Golden hearts
+- Memory items
+- Total deaths
+- Best completion times
+- Current checkpoint
+- Current level
+- Total playtime
+- Selected settings
+
+Persist progression in LocalStorage using a versioned save format.
+
+Handle missing or corrupted save data gracefully.
+
+========================================================
+14. GAME HUD
+========================================================
+
+Keep the gameplay interface minimal.
+
+Top-left:
+
+- Heart icon
+- Collected hearts counter
+
+Example:
+
+♥ 08 / 20
+
+Top-center:
+
+- A subtle illustrated progress indicator
+- Small character marker
+- Destination marker
+
+Top-right:
+
+- Pause button
+- Optional sound button
+
+The HUD must remain readable against changing backgrounds.
+
+Use charming illustrated elements and rounded typography.
+
+Do not cover important gameplay areas.
+
+Do not display unnecessary information.
+
+Hide developer information in production mode.
+
+========================================================
+15. DEATH AND RESPAWN SYSTEM
+========================================================
+
+The player has unlimited retries.
+
+No permanent game over.
+
+When the player fails:
+
+1. Trigger a short funny reaction.
+2. Play a small cartoon sound.
+3. Show a subtle particle effect.
+4. Respawn at the latest checkpoint.
+
+Target total respawn duration:
+
+Approximately 0.6–1.0 seconds.
+
+The game should remain fast and enjoyable during repeated
+failures.
+
+Occasionally display short contextual messages:
+
+"Oops!"
+
+"That was personal."
+
+"Almost!"
+
+"Let's pretend that didn't happen."
+
+"She is worth it."
+
+"One more try!"
+
+"Gravity wins again."
+
+Do not show a message after every death.
+
+Do not interrupt gameplay with confirmation dialogs.
+
+Reset relevant traps and environmental states correctly.
+
+Do not duplicate previously collected rewards.
+
+========================================================
+16. LEVEL SELECT MAP
+========================================================
+
+Create a beautifully illustrated world map.
+
+Show all seven environments connected through a winding path.
+
+Each level should appear as a small illustrated location.
+
+Examples:
+
+- Flower meadow
+- Forest treehouse
+- Floating island
+- Snowy mountain
+- Moonlit forest
+- Castle
+- Sunset garden
+
+The main character stands on the currently selected location.
+
+Completed levels display a small heart flag.
+
+Locked levels appear slightly desaturated.
+
+Selecting an unlocked location displays:
+
+- Level name
+- Best time
+- Hearts collected
+- Golden heart status
+- Memory item status
+- PLAY button
+
+Animate the character walking between unlocked locations.
+
+Avoid using a grid of generic rectangular cards.
+
+The level map should feel like part of the game world.
+
+========================================================
+17. PAUSE MENU AND SETTINGS
+========================================================
+
+Implement a properly functioning pause system.
+
+Pause gameplay physics, active timers, moving obstacles,
+animations and relevant audio.
+
+PAUSE MENU:
+
+- Resume
+- Restart checkpoint
+- Restart level
+- Settings
+- Level select
+- Main menu
+
+SETTINGS:
+
+- Music volume
+- Sound effects volume
+- Master mute
+- Fullscreen
+- Reduced motion
+- Camera shake
+- Visual quality
+- Touch controls
+- Language
+- Reset progress
+
+Require confirmation before resetting progress.
+
+Automatically pause gameplay when the browser tab becomes hidden
+or loses focus.
+
+Avoid automatically resuming gameplay before the player is ready.
+
+========================================================
+18. AUDIO DESIGN
+========================================================
+
+Create an original, charming audio experience.
+
+Use locally bundled original audio or procedurally generated
+Web Audio compositions.
+
+Music direction:
+
+Main menu:
+Soft music box, gentle piano and light acoustic instruments.
+
+Level 1:
+Cheerful and warm.
+
+Level 2:
+Playful woodland melody.
+
+Level 3:
+Bouncy and slightly mischievous.
+
+Level 4:
+Soft magical winter bells.
+
+Level 5:
+Emotional piano and atmospheric sounds.
+
+Level 6:
+Faster rhythmic adventure music.
+
+Level 7:
+Warm romantic piano with gentle strings.
+
+Implement sound effects for:
+
+- Jump
+- Double jump
+- Landing
+- Collecting hearts
+- Collecting golden hearts
+- Activating checkpoints
+- Falling
+- Breaking platforms
+- Button hover
+- Button press
+- Opening gates
+- Completing levels
+- Character reactions
+- Final reunion
+
+Audio should begin after the first valid user interaction.
+
+Respect browser autoplay restrictions.
+
+Use smooth audio transitions.
+
+Remember volume preferences.
+
+Do not play multiple overlapping copies of background music.
+
+========================================================
+19. FINAL CINEMATIC
+========================================================
+
+This is the emotional centerpiece of the game.
+
+Create a beautifully animated ending sequence.
+
+The two characters notice each other.
+
+The music becomes quieter.
+
+They run toward each other across a flower-covered hill.
+
+The camera slowly moves closer.
+
+They jump into a warm hug.
+
+The main character gives his companion the flower he picked
+at the beginning of the game.
+
+She smiles, takes the flower and kisses his cheek.
+
+Small heart particles rise gently around them.
+
+Flower petals drift across the scene.
+
+The camera slowly moves backward, revealing the sunset,
+the garden and the cottage.
+
+Display the following text with a gentle typewriter effect:
+
+"I crossed forests."
+
+"I climbed mountains."
+
+"I fell more times than I can remember."
+
+"But I would do it all again."
+
+Pause briefly.
+
+Then display the final message:
+
+"I would go through every level,
+in every world,
+just to find you."
+
+A small heart appears below the message.
+
+Allow the scene to remain visible.
+
+Provide discreet buttons:
+
+- Watch Again
+- Our Memories
+- Play Again
+- Main Menu
+
+Do not automatically exit the ending.
+
+========================================================
+20. PERSONALIZATION SYSTEM
+========================================================
+
+Create a centralized configuration file:
+
+src/config/personalization.ts
+
+Store customizable information such as:
+
+- Game title
+- Game subtitle
+- Main character name
+- Companion name
+- Main character asset key
+- Companion asset key
+- Relationship anniversary
+- Custom opening message
+- Custom ending message
+- Personal dedication
+- Optional memory photographs
+- Optional personal messages
+- Optional background music
+
+Use sensible fictional defaults.
+
+Do not display empty optional fields.
+
+The entire game should be easy to personalize without changing
+the engine or physics code.
+
+Create an optional final dedication screen which can be enabled
+or disabled through configuration.
+
+Support user-supplied photographs in the memory collection
+without distorting their original aspect ratios.
+
+========================================================
+21. LANGUAGE SUPPORT
+========================================================
+
+Implement a simple localization system.
+
+Support:
+
+- English
+- Albanian
+
+Default language:
+English.
+
+Store all player-facing text in translation dictionaries.
+
+Do not hardcode dialogue throughout gameplay scenes.
+
+Properly support Albanian characters including ë and ç.
+
+Example Albanian ending:
+
+"Kalova pyje."
+
+"Ngjita male."
+
+"U rrëzova më shumë herë nga sa mbaj mend."
+
+"Por do ta bëja përsëri."
+
+"Do të kaloja çdo nivel,
+në çdo botë,
+vetëm për të të gjetur ty."
+
+Allow language selection from Settings.
+
+Make sure changing language updates all relevant interface text.
+
+========================================================
+22. PROJECT ARCHITECTURE
+========================================================
+
+Organize the project into a clean, modular structure.
+
+Suggested architecture:
+
+src/
+  main.tsx
+  App.tsx
+
+  config/
+    gameConfig.ts
+    physicsConfig.ts
+    characterConfig.ts
+    personalization.ts
+
+  game/
+    Game.ts
+
+    scenes/
+      BootScene.ts
+      PreloadScene.ts
+      MainMenuScene.ts
+      IntroScene.ts
+      WorldMapScene.ts
+      GameplayScene.ts
+      HUDScene.ts
+      PauseScene.ts
+      SettingsScene.ts
+      CollectionScene.ts
+      LevelCompleteScene.ts
+      EndingScene.ts
+      CreditsScene.ts
+
+    entities/
+      Player.ts
+      Companion.ts
+      Enemy.ts
+      Collectible.ts
+      Checkpoint.ts
+
+    platforms/
+      StaticPlatform.ts
+      MovingPlatform.ts
+      FallingPlatform.ts
+      DisappearingPlatform.ts
+      BouncePlatform.ts
+      IcePlatform.ts
+
+    systems/
+      InputSystem.ts
+      MovementSystem.ts
+      AnimationSystem.ts
+      TrapSystem.ts
+      DialogueSystem.ts
+      ParticleSystem.ts
+      AudioSystem.ts
+      SaveSystem.ts
+      CameraSystem.ts
+      ProgressionSystem.ts
+      LocalizationSystem.ts
+
+    levels/
+      level1.ts
+      level2.ts
+      level3.ts
+      level4.ts
+      level5.ts
+      level6.ts
+      level7.ts
+
+    art/
+      CharacterArt.ts
+      EnvironmentArt.ts
+      PlatformArt.ts
+      EffectsArt.ts
+      InterfaceArt.ts
+
+    types/
+      gameTypes.ts
+      levelTypes.ts
+      saveTypes.ts
+
+  locales/
+    en.ts
+    sq.ts
+
+  styles/
+    global.css
+
+public/
+  assets/
+    characters/
+    environments/
+    platforms/
+    collectibles/
+    interface/
+    audio/
+    memories/
+
+Use shared systems wherever possible.
+
+Do not place the entire game inside App.tsx.
+
+Do not duplicate physics or movement logic for each level.
+
+Use data-driven level definitions.
+
+Keep asset management separate from gameplay logic.
+
+Use TypeScript types consistently.
+
+========================================================
+23. PERFORMANCE REQUIREMENTS
+========================================================
+
+Target smooth 60 FPS gameplay on capable desktop and mobile
+devices.
+
+Implement:
+
+- Texture caching
+- Efficient sprite management
+- Object pooling for frequent particles
+- Camera-based object culling
+- Limited unnecessary draw calls
+- Efficient collision groups
+- Proper event listener cleanup
+- Responsive rendering resolution
+- Reduced particle counts on low-end devices
+
+Generate procedural textures once during loading whenever
+possible.
+
+Do not rebuild complex artwork every frame.
+
+Do not update React state every frame.
+
+Prevent memory leaks when restarting levels.
+
+Repeatedly entering and leaving a level must not create duplicate
+listeners, objects, timers or audio tracks.
+
+Provide a loading screen with actual loading progress and a
+small animated character.
+
+========================================================
+24. DEVELOPMENT AND DEBUG TOOLS
+========================================================
+
+Create a development-only configuration:
+
+DEBUG_MODE = false
+
+When enabled, allow:
+
+- Collision box visualization
+- FPS counter
+- Player position
+- Player velocity
+- Current grounded state
+- Current checkpoint
+- Active trap visualization
+- Level switching
+- Restarting from a specific checkpoint
+- Invincibility for testing
+- Camera boundary visualization
+
+Keep all debug tools disabled by default.
+
+Do not expose development controls in the normal player
+experience.
+
+========================================================
+25. LEVEL VALIDATION AND TESTING
+========================================================
+
+Before considering the game complete, verify that:
+
+- The application builds successfully.
+- The game starts without a blank screen.
+- The main menu is functional.
+- The PLAY button starts the game.
+- The opening cinematic works.
+- Character movement works.
+- Jumping works.
+- Double jumping works.
+- Mobile multitouch works.
+- The camera follows the player correctly.
+- Every level has a physically achievable route.
+- Every necessary jump is possible.
+- All moving platforms work.
+- All checkpoints work.
+- Respawning works.
+- Traps reset correctly.
+- Collectibles cannot be duplicated accidentally.
+- Pause and resume work.
+- Settings persist.
+- Progress persists after refreshing.
+- Continue restores the correct progress.
+- Level selection works.
+- Language switching works.
+- Audio controls work.
+- All seven levels are accessible through progression.
+- The final cinematic works.
+- Restarting the game works.
+
+Perform automated checks where possible.
+
+Use the actual physics configuration to validate platform
+distances and jump heights.
+
+For moving platforms and timed challenges, validate timing
+windows and manually test representative sequences when browser
+testing is available.
+
+Run available build and TypeScript checks.
+
+Fix errors before reporting completion.
+
+Do not claim that a feature has been tested unless it has
+actually been tested.
+
+========================================================
+26. VISUAL QUALITY REQUIREMENTS
+========================================================
+
+The first impression must be exceptional.
+
+Do not settle for generic prototype graphics.
+
+The game must not look like:
+
+- A programming tutorial
+- A collection of colored rectangles
+- A generic React dashboard
+- A website with a game embedded inside a small card
+- An unfinished game jam prototype
+- A static illustration with a moving placeholder
+
+The game should have:
+
+- Consistent original character artwork
+- Detailed illustrated environments
+- Clear visual hierarchy
+- Smooth character animation
+- Responsive controls
+- Cohesive UI
+- Meaningful environmental movement
+- Charming interactions
+- Memorable emotional moments
+- Satisfying gameplay feedback
+- Carefully designed levels
+
+If external artwork is unavailable, create detailed original
+local SVG assets or procedural Phaser textures using layered
+illustration techniques.
+
+Use curved vector paths, organic silhouettes, outlines,
+highlights, texture details and soft shadows.
+
+Do not wait for external assets before implementing the game.
+
+========================================================
+27. IMPLEMENTATION ORDER
+========================================================
+
+Implement the project in a controlled sequence.
+
+PHASE 1
+Project setup, Phaser integration, rendering, responsive canvas,
+asset loading and game architecture.
+
+PHASE 2
+Original character artwork, animations, movement, physics,
+camera and input systems.
+
+PHASE 3
+A polished main menu, opening cinematic and fully playable
+Level 1.
+
+PHASE 4
+Reusable platforms, trap system, collectibles, checkpoints,
+respawning and progression.
+
+PHASE 5
+Complete all remaining levels with their individual mechanics,
+art direction and challenges.
+
+PHASE 6
+World map, pause menu, settings, localization, collection screen
+and save system.
+
+PHASE 7
+Original audio, environmental effects, cinematic ending and
+personalization system.
+
+PHASE 8
+Performance optimization, responsive behavior, testing,
+bug fixing and visual refinement.
+
+Proceed through these phases within the available execution
+budget.
+
+Maintain a working build throughout development.
+
+If the execution budget becomes insufficient, preserve the
+working implementation and clearly report the exact remaining
+tasks.
+
+Do not replace functional systems with placeholders to make
+the project appear complete.
+
+========================================================
+28. FINAL DELIVERY
+========================================================
+
+When implementation is complete, provide a concise development
+report containing:
+
+1. Implemented features
+2. Completed levels
+3. Game controls
+4. Project architecture summary
+5. How to replace character artwork
+6. How to customize names and romantic messages
+7. How to change the difficulty
+8. How to add new levels
+9. Build and test results
+10. Any remaining limitations
+
+Do not include unnecessary explanations before implementing.
+
+Begin building the game now.
+
+Prioritize actual gameplay, polished visual design and emotional
+storytelling.
+
+The player should feel that someone created this adventure
+especially for the person they love.

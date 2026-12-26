@@ -1,0 +1,128 @@
+import type { LevelDef } from '../types/levelTypes';
+
+const hearts = [
+  { id: 'l2_h1', x: 330, y: 510 },
+  { id: 'l2_h2', x: 490, y: 400 },
+  { id: 'l2_h3', x: 560, y: 315 },
+  { id: 'l2_h4', x: 760, y: 380 },
+  { id: 'l2_h5', x: 960, y: 495 },
+  { id: 'l2_h6', x: 1090, y: 455 },
+  { id: 'l2_h7', x: 1270, y: 400 },
+  { id: 'l2_h8', x: 1470, y: 445 },
+  { id: 'l2_h9', x: 1680, y: 370 },
+  { id: 'l2_h10', x: 1790, y: 330 },
+  { id: 'l2_h11', x: 2050, y: 485 },
+  { id: 'l2_h12', x: 2210, y: 420 },
+  { id: 'l2_h13', x: 2420, y: 485 },
+  { id: 'l2_h14', x: 2630, y: 410 },
+  { id: 'l2_h15', x: 2810, y: 350 },
+  { id: 'l2_h16', x: 3040, y: 485 },
+  { id: 'l2_h17', x: 3250, y: 410 },
+  { id: 'l2_h18', x: 3440, y: 450 },
+  { id: 'l2_h19', x: 3630, y: 390 },
+  { id: 'l2_h20', x: 3860, y: 485 },
+];
+
+export const level2: LevelDef = {
+  id: 2,
+  biome: 'woodland',
+  titleKey: 'level2Title',
+  endDialogueKey: 'level2End',
+  memoryItem: 'strawberry',
+  memoryTitleKey: 'memStrawberryTitle',
+  memoryNoteKey: 'memStrawberryNote',
+  worldWidth: 4180,
+  worldHeight: 720,
+  spawnX: 150,
+  spawnY: 500,
+  goalX: 4010,
+  goalY: 540,
+  deathY: 790,
+  musicTrack: 'woodland',
+  mapPosition: { x: 0.25, y: 0.45 },
+  platforms: [
+    { id: 'l2_p1', kind: 'static', x: 0, y: 560, w: 600, h: 200, style: 'grass' },
+    // First bouncing mushroom!
+    { id: 'l2_b1', kind: 'bounce', x: 470, y: 530, w: 92, h: 32, style: 'mushroom', bouncePower: -830 },
+    // High branch landing after mushroom
+    { id: 'l2_p2', kind: 'static', x: 650, y: 430, w: 210, h: 28, oneWay: true, style: 'branch' },
+    // Secret tucked area behind giant tree
+    { id: 'l2_secret', kind: 'static', x: 690, y: 245, w: 150, h: 24, oneWay: true, style: 'branch' },
+    // Honey-coated ground (sticky surface)
+    { id: 'l2_p3', kind: 'sticky', x: 890, y: 540, w: 360, h: 220, style: 'honey' },
+    // Collapsing branches over woodland gap
+    { id: 'l2_f1', kind: 'falling', x: 1310, y: 495, w: 140, h: 26, oneWay: true, style: 'branch', delaySec: 0.55, respawnSec: 2.5 },
+    { id: 'l2_f2', kind: 'falling', x: 1520, y: 465, w: 140, h: 26, oneWay: true, style: 'branch', delaySec: 0.55, respawnSec: 2.5 },
+    // Moving branch over bees
+    { id: 'l2_m1', kind: 'moving', x: 1710, y: 425, w: 155, h: 26, oneWay: true, style: 'branch', moveY: 95, moveSpeed: 75, movePause: 0.35 },
+    // Checkpoint woodland clearing
+    { id: 'l2_p4', kind: 'static', x: 1960, y: 540, w: 310, h: 220, style: 'grass' },
+    // Beehive prank section — run right!
+    { id: 'l2_p5', kind: 'static', x: 2310, y: 540, w: 260, h: 220, style: 'grass' },
+    { id: 'l2_b2', kind: 'bounce', x: 2490, y: 510, w: 90, h: 32, style: 'mushroom', bouncePower: -800 },
+    { id: 'l2_p6', kind: 'static', x: 2610, y: 455, w: 220, h: 26, oneWay: true, style: 'branch' },
+    { id: 'l2_p7', kind: 'sticky', x: 2900, y: 540, w: 270, h: 220, style: 'honey' },
+    { id: 'l2_m2', kind: 'moving', x: 3220, y: 470, w: 150, h: 26, oneWay: true, style: 'branch', moveX: 165, moveSpeed: 115, movePause: 0.3 },
+    { id: 'l2_p8', kind: 'falling', x: 3560, y: 465, w: 145, h: 26, oneWay: true, style: 'branch', delaySec: 0.5, respawnSec: 2.5 },
+    // Final clearing
+    { id: 'l2_p9', kind: 'static', x: 3740, y: 540, w: 440, h: 220, style: 'grass' },
+  ],
+  collectibles: [
+    ...hearts.map((h) => ({ id: h.id, kind: 'heart' as const, x: h.x, y: h.y })),
+    { id: 'l2_golden', kind: 'golden', x: 765, y: 195, hiddenBehindCover: true },
+    { id: 'l2_mem', kind: 'memory', x: 3920, y: 495, memoryItem: 'strawberry' },
+  ],
+  enemies: [
+    { id: 'l2_e1', kind: 'bee', x: 1080, y: 430, rangeX: 150, speed: 95, phase: 0 },
+    { id: 'l2_e2', kind: 'honeyDrop', x: 1020, y: 140, rangeY: 400, speed: 240, phase: 0.2 },
+    { id: 'l2_e3', kind: 'honeyDrop', x: 1160, y: 140, rangeY: 400, speed: 260, phase: 1.5 },
+    { id: 'l2_e4', kind: 'bee', x: 1740, y: 310, rangeX: 140, speed: 110, phase: 1.2 },
+    { id: 'l2_chaser', kind: 'chaserBee', x: 2330, y: 340, speed: 195, waitForTrigger: true },
+    { id: 'l2_e5', kind: 'bee', x: 3030, y: 430, rangeX: 130, speed: 115, phase: 0.7 },
+    { id: 'l2_e6', kind: 'honeyDrop', x: 2990, y: 120, rangeY: 420, speed: 270, phase: 0.8 },
+  ],
+  checkpoints: [{ id: 'l2_cp1', x: 2110, y: 540 }],
+  switches: [],
+  signs: [
+    { id: 'l2_s1', x: 2290, y: 540, textKey: 'signBeeWarning' },
+  ],
+  windZones: [],
+  triggers: [
+    {
+      id: 'l2_tr_bee',
+      x: 2380,
+      y: 340,
+      w: 80,
+      h: 220,
+      event: 'spawnBeeChase',
+      targetId: 'l2_chaser',
+      once: true,
+      dialogueKey: 'beeChaseLine',
+      speaker: 'main',
+    },
+    {
+      id: 'l2_tr_end',
+      x: 3890,
+      y: 340,
+      w: 140,
+      h: 210,
+      event: 'showDialogue',
+      once: true,
+      dialogueKey: 'level2End',
+      speaker: 'main',
+    },
+  ],
+  decorations: [
+    { kind: 'bigTree', x: 120, y: 560, scale: 1.1 },
+    { kind: 'mushroomDeco', x: 290, y: 560 },
+    { kind: 'bigTree', x: 765, y: 430, scale: 1.25, secretCover: true },
+    { kind: 'beehive', x: 1020, y: 140 },
+    { kind: 'beehive', x: 1160, y: 140 },
+    { kind: 'tree', x: 2040, y: 540, scale: 1.1 },
+    { kind: 'beehive', x: 2330, y: 340 },
+    { kind: 'bigTree', x: 2410, y: 540, scale: 1.05 },
+    { kind: 'beehive', x: 2990, y: 120 },
+    { kind: 'mushroomDeco', x: 3810, y: 540 },
+    { kind: 'bigTree', x: 4090, y: 540, scale: 1.1 },
+  ],
+};

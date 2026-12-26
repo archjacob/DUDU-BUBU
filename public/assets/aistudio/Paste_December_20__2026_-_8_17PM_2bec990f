@@ -1,0 +1,2162 @@
+You are a senior Phaser 3 game developer, professional 2D
+character animator, gameplay engineer and technical artist.
+
+We are continuing development of our existing game:
+
+DUDU & BUBU
+A JOURNEY FOR LOVE
+
+This is an existing browser-based romantic adventure platformer.
+
+I have uploaded a dedicated character asset package containing
+the new Dudu and Bubu sprite sheets, individual transparent PNG
+frames, animation configuration and Phaser integration code.
+
+Your task is to professionally integrate these supplied assets
+throughout the existing game.
+
+This is a character asset integration and animation upgrade.
+
+DO NOT rebuild the entire game.
+DO NOT replace the existing game architecture unnecessarily.
+DO NOT regenerate the character artwork.
+DO NOT redesign Dudu or Bubu.
+DO NOT create alternative character illustrations.
+
+The uploaded sprite sheets must become the authoritative visual
+source for both characters throughout the entire game.
+
+============================================================
+01. INSPECT THE EXISTING PROJECT
+============================================================
+
+Before modifying any files, inspect the existing project.
+
+Identify:
+
+- Current technology stack
+- Phaser version, if present
+- Game initialization
+- Rendering system
+- Existing character implementations
+- Existing character textures
+- Existing animation systems
+- Existing player movement
+- Physics bodies
+- Collision handling
+- Camera behavior
+- Input management
+- Level architecture
+- Main menu
+- Loading screen
+- World map
+- Dialogue system
+- Death and respawn system
+- Ending cinematic
+- Statistics screen
+- Existing character-related artwork
+
+Identify every location where Dudu or Bubu is rendered.
+
+Determine whether the current characters are implemented using:
+
+- Phaser sprites
+- Phaser Graphics
+- SVG illustrations
+- Canvas drawing
+- React components
+- Procedural artwork
+- CSS-generated illustrations
+- Custom character rigs
+- Placeholder textures
+
+Preserve all working game systems.
+
+Replace the existing character rendering implementation with
+the uploaded character assets.
+
+If the current project uses a different rendering framework,
+adapt the same integration principles to the existing framework
+without unnecessarily migrating the entire application.
+
+Do not stop after the inspection.
+
+Proceed directly with implementation.
+
+============================================================
+02. UPLOADED ASSET PACKAGE
+============================================================
+
+The uploaded archive is named:
+
+Dudu-Bubu-Sprites.zip
+
+Expected contents:
+
+Dudu.png
+Bubu.png
+Together.png
+animations.json
+sprites.js
+
+Frames/
+  Dudu/
+  Bubu/
+  Together/
+
+The package contains:
+
+- 3 transparent sprite sheets
+- 48 individual transparent PNG frames
+- Animation definitions
+- Phaser-compatible integration helpers
+
+Inspect the actual uploaded files before implementation.
+
+Read animations.json completely.
+
+Read sprites.js completely.
+
+Verify the dimensions and transparency of every sprite sheet.
+
+Expected sprite sheet specifications:
+
+Texture width: 1280 px
+Texture height: 1280 px
+Columns: 4
+Rows: 4
+Frame width: 320 px
+Frame height: 320 px
+Total frames per sheet: 16
+Frame indexing: 0–15
+Format: PNG
+Background: Transparent
+Spacing: 0
+Margin: 0
+
+The individual frames have already been aligned to a shared
+320 × 320 canvas.
+
+Preserve the supplied frame alignment.
+
+Do not automatically trim each individual frame.
+
+Do not remove transparent padding.
+
+Do not resize the source textures destructively.
+
+Do not convert the images to JPEG.
+
+Do not introduce opaque backgrounds.
+
+If the archive cannot be extracted in the current environment,
+use the individually uploaded files.
+
+If required files are genuinely missing, report their exact
+filenames.
+
+Never silently replace missing supplied artwork with newly
+generated characters.
+
+============================================================
+03. CHARACTER IDENTITY — NON-NEGOTIABLE
+============================================================
+
+The supplied images define the final visual identity of Dudu
+and Bubu.
+
+Dudu.png is the authoritative Dudu artwork.
+
+Bubu.png is the authoritative Bubu artwork.
+
+Together.png is the authoritative shared interaction artwork.
+
+Preserve:
+
+- Character silhouettes
+- Head-to-body proportions
+- Ear shapes
+- Facial proportions
+- Eye spacing
+- Mouth shapes
+- Cheek colors
+- Body colors
+- Soft dimensional shading
+- Material appearance
+- Character expressions
+- Rounded geometry
+- Original transparent edges
+
+Do not redraw the supplied characters using geometric shapes.
+
+Do not replace their faces with independently generated faces.
+
+Do not add noses, eyebrows, accessories, clothes or shoes.
+
+Do not change their fur colors.
+
+Do not apply global character tinting.
+
+Do not place the supplied character textures inside circular
+avatars during gameplay.
+
+Do not create generic bear replacements.
+
+Do not use emoji characters.
+
+Do not use CSS-generated bears.
+
+Do not render a complete sprite sheet as a single character.
+
+Every appearance of Dudu and Bubu must use the appropriate
+frame from the supplied assets.
+
+If older procedural character rendering code remains in the
+project, safely remove or disable it after successful integration.
+
+Ensure the old characters cannot appear underneath or on top
+of the new sprites.
+
+============================================================
+04. ASSET ORGANIZATION
+============================================================
+
+Organize the assets in a centralized location compatible with
+the existing project.
+
+Recommended structure:
+
+public/
+  sprites/
+    Dudu.png
+    Bubu.png
+    Together.png
+    animations.json
+
+src/
+  game/
+    characters/
+      DuduCharacter.ts
+      BubuCharacter.ts
+      TogetherCharacter.ts
+      CharacterAnimator.ts
+      CharacterAssets.ts
+      CharacterStates.ts
+      CharacterConfig.ts
+
+    systems/
+      CharacterAnimationSystem.ts
+
+Keep individual source frames available in a separate asset
+directory when useful.
+
+Prefer loading the three sprite sheets during normal gameplay.
+
+Avoid loading all 48 individual images in addition to the
+sprite sheets unless specifically necessary.
+
+Do not create unnecessary duplicate textures.
+
+Adapt the uploaded sprites.js helper into the existing
+TypeScript architecture where appropriate.
+
+Preserve the supplied animation definitions.
+
+============================================================
+05. PHASER ASSET LOADING
+============================================================
+
+Integrate sprite loading into the existing BootScene or
+PreloadScene.
+
+Use the actual asset paths.
+
+For Phaser 3, the equivalent loading configuration should be:
+
+this.load.spritesheet(
+  'Dudu',
+  '/sprites/Dudu.png',
+  {
+    frameWidth: 320,
+    frameHeight: 320,
+    margin: 0,
+    spacing: 0
+  }
+);
+
+this.load.spritesheet(
+  'Bubu',
+  '/sprites/Bubu.png',
+  {
+    frameWidth: 320,
+    frameHeight: 320,
+    margin: 0,
+    spacing: 0
+  }
+);
+
+this.load.spritesheet(
+  'Together',
+  '/sprites/Together.png',
+  {
+    frameWidth: 320,
+    frameHeight: 320,
+    margin: 0,
+    spacing: 0
+  }
+);
+
+this.load.json(
+  'bearClips',
+  '/sprites/animations.json'
+);
+
+Adapt asset paths if the project is deployed under a
+non-root base URL.
+
+Respect filename capitalization.
+
+Register animations only after all required assets have loaded.
+
+Check whether each animation already exists before registering.
+
+Prevent duplicate animation registration when:
+
+- Restarting a level
+- Returning to the main menu
+- Restarting a scene
+- Loading saved progress
+- Remounting React components
+
+Implement meaningful asset loading error handling.
+
+Do not continue silently with invisible player textures.
+
+The game must never display missing-texture placeholders.
+
+============================================================
+06. DUDU SPRITE FRAME MAPPING
+============================================================
+
+Use Dudu.png.
+
+The sprite sheet contains 16 frames in row-major order.
+
+ROW 1 — IDLE AND FACIAL EXPRESSIONS
+
+Frame 0:
+Neutral standing position.
+
+Frame 1:
+Breathing / idle variation.
+
+Frame 2:
+Eyes closed / blinking.
+
+Frame 3:
+Looking around.
+
+ROW 2 — LOCOMOTION
+
+Frame 4:
+First running stride.
+
+Frame 5:
+First passing pose.
+
+Frame 6:
+Second running stride.
+
+Frame 7:
+Second passing pose.
+
+ROW 3 — JUMPING
+
+Frame 8:
+Crouch / jump preparation / landing compression.
+
+Frame 9:
+Jump ascending.
+
+Frame 10:
+Jump apex / airborne.
+
+Frame 11:
+Falling / descending.
+
+ROW 4 — SPECIAL EXPRESSIONS
+
+Frame 12:
+Surprised expression.
+
+Frame 13:
+Dizzy sitting / defeat.
+
+Frame 14:
+Celebrating.
+
+Frame 15:
+Holding a flower.
+
+Verify these mappings against the uploaded animations.json
+and the actual visible frames.
+
+Use the supplied frame indices consistently.
+
+Do not assume that every row represents one looping animation.
+
+============================================================
+07. BUBU SPRITE FRAME MAPPING
+============================================================
+
+Use Bubu.png.
+
+ROW 1 — IDLE
+
+Frame 0:
+Neutral standing.
+
+Frame 1:
+Breathing variation.
+
+Frame 2:
+Blinking.
+
+Frame 3:
+Looking around.
+
+ROW 2 — LOCOMOTION
+
+Frame 4:
+First stride.
+
+Frame 5:
+First passing pose.
+
+Frame 6:
+Second stride.
+
+Frame 7:
+Second passing pose.
+
+ROW 3 — JUMPING
+
+Frame 8:
+Crouch.
+
+Frame 9:
+Jump ascending.
+
+Frame 10:
+Airborne.
+
+Frame 11:
+Descending.
+
+ROW 4 — EXPRESSIONS
+
+Frame 12:
+Waving pose 1.
+
+Frame 13:
+Waving pose 2.
+
+Frame 14:
+Laughing / happy expression.
+
+Frame 15:
+Emotional / happy tears.
+
+Use these expressions during:
+
+- Opening cinematic
+- Main menu interactions
+- Bubu dialogue messages
+- World map
+- Level transitions
+- Rescue sequence
+- Final statistics
+- Emotional ending
+
+============================================================
+08. TOGETHER SPRITE FRAME MAPPING
+============================================================
+
+Use Together.png exclusively for the supplied shared
+character interactions.
+
+ROW 1 — HUG
+
+Frames:
+
+0, 1, 2, 3
+
+The characters progressively embrace each other.
+
+ROW 2 — KISS
+
+Frames:
+
+4, 5, 6, 7
+
+Bubu kisses Dudu's cheek.
+
+ROW 3 — CUDDLE
+
+Frames:
+
+8, 9, 10, 11
+
+Dudu and Bubu sit together affectionately.
+
+ROW 4 — FLOWER GIFT
+
+Frames:
+
+12, 13, 14, 15
+
+Dudu presents a flower to Bubu.
+
+Use the correct shared interaction sprite whenever the two
+characters physically interact.
+
+Do not overlap two independently animated character sprites
+to simulate the supplied hug or kiss when the shared sprite
+is available.
+
+When switching from individual sprites to Together.png:
+
+1. Position Dudu and Bubu near the interaction point.
+2. Align both characters with the shared ground baseline.
+3. Calculate an appropriate shared sprite scale.
+4. Hide individual sprites.
+5. Display the matching Together sprite.
+6. Play the appropriate interaction animation.
+7. Restore individual sprites only when required.
+
+Prevent visible position jumps, sudden size changes,
+duplicated characters and flickering.
+
+============================================================
+09. ANIMATION REGISTRY
+============================================================
+
+Use the uploaded animations.json as the source of truth for
+frame sequences and default animation settings.
+
+Preserve the following animation names when compatible with
+the current application.
+
+DUDU:
+
+Dudu.idle
+Dudu.look
+Dudu.walk
+Dudu.run
+Dudu.jump
+Dudu.doubleJump
+Dudu.land
+Dudu.surprise
+Dudu.defeat
+Dudu.celebrate
+Dudu.flower
+
+BUBU:
+
+Bubu.idle
+Bubu.look
+Bubu.walk
+Bubu.run
+Bubu.jump
+Bubu.doubleJump
+Bubu.land
+Bubu.wave
+Bubu.laugh
+Bubu.tears
+
+TOGETHER:
+
+Together.hug
+Together.kiss
+Together.cuddle
+Together.gift
+
+Do not register duplicate global animation keys.
+
+Create a centralized animation manager responsible for:
+
+- Animation registration
+- Animation playback
+- Animation state transitions
+- Direction handling
+- Playback speed
+- One-shot animations
+- Looping animations
+- Animation completion callbacks
+- Special interaction animations
+
+Keep animation definitions independent from the physics engine.
+
+Avoid duplicating animation logic across individual levels.
+
+============================================================
+10. CHARACTER SCALE AND PROPORTIONS
+============================================================
+
+The source frames are 320 × 320 pixels.
+
+Do not render them at their original source size during normal
+gameplay.
+
+For a 1280 × 720 logical gameplay resolution, target Dudu's
+visible height at approximately:
+
+72–86 logical pixels.
+
+This corresponds to approximately 10–12% of the viewport height.
+
+Start by evaluating a sprite scale close to:
+
+0.26–0.30
+
+Adjust after measuring the visible non-transparent artwork.
+
+Use the actual visible character silhouette when determining
+the final scale.
+
+The source texture includes transparent padding.
+
+Do not calculate visible character size solely from the
+320 × 320 frame dimensions.
+
+Bubu should appear slightly smaller than Dudu when appropriate,
+consistent with the supplied shared artwork.
+
+Preserve proportional scaling on both axes.
+
+Do not independently stretch width and height to fit arbitrary
+bounding boxes.
+
+Use different centralized scale configurations for:
+
+- Normal gameplay
+- Main menu
+- Loading screen
+- World map
+- Dialogue portraits
+- Cutscenes
+- Final reunion
+- Statistics screen
+
+The characters should remain clear, recognizable and expressive
+at every scale.
+
+============================================================
+11. CHARACTER ORIGIN AND GROUND ALIGNMENT
+============================================================
+
+The supplied sheets have been normalized to a shared baseline.
+
+Use the provided initial origin:
+
+originX = 0.5
+originY = 308 / 320
+
+Equivalent Phaser configuration:
+
+sprite.setOrigin(0.5, 308 / 320);
+
+Use this as the initial baseline configuration.
+
+Inspect actual frame alignment visually and refine only when
+necessary.
+
+Preserve stable foot placement.
+
+Dudu and Bubu must not:
+
+- Float above platforms
+- Sink into platforms
+- Jump vertically during idle animation
+- Slide unnaturally during walking
+- Shift position when changing expression
+- Change size abruptly between frames
+
+If individual frames require minor alignment corrections,
+store small offsets in a centralized frame metadata table.
+
+Do not destructively modify the source PNGs.
+
+Do not remove intentional airborne poses.
+
+Use the same consistent grounding principles during cinematics.
+
+============================================================
+12. PHYSICS BODY AND VISUAL SPRITE SEPARATION
+============================================================
+
+CRITICAL TECHNICAL REQUIREMENT.
+
+The graphical sprite contains transparent padding and changes
+its visible silhouette across animation frames.
+
+The physics body must remain independent of those changes.
+
+Preserve the existing player physics whenever possible.
+
+Recommended implementation:
+
+A stable Arcade Physics player body is responsible for:
+
+- World position
+- Velocity
+- Gravity
+- Ground detection
+- Platform collisions
+- Hazard collisions
+- Trigger detection
+- Moving-platform attachment
+
+A separate visual sprite follows the physics body and is
+responsible for:
+
+- Character artwork
+- Animation
+- Facing direction
+- Facial expressions
+- Visual squash and stretch
+- Celebration
+- Defeat reactions
+- Cosmetic offsets
+
+If the current implementation already uses a physics sprite,
+configure a fixed appropriately sized body and offset.
+
+The body must not resize automatically when the displayed
+animation frame changes.
+
+Suggested initial collision dimensions at normal gameplay scale:
+
+Width: 38–44 logical pixels.
+Height: 58–70 logical pixels.
+
+Calibrate these values against the actual existing level design
+and visible character size.
+
+Keep the collider slightly inside Dudu's visible silhouette.
+
+The ears, cheeks and decorative outer edges must never cause
+unfair collisions.
+
+Maintain stable collision positioning while flipping horizontally.
+
+Preserve the current game's movement parameters unless actual
+testing demonstrates a required compatibility correction.
+
+============================================================
+13. ANIMATION STATE MACHINE
+============================================================
+
+Implement a proper character animation state machine.
+
+Supported Dudu states:
+
+- IDLE
+- BLINK
+- LOOK
+- WALK
+- RUN
+- JUMP
+- DOUBLE_JUMP
+- APEX
+- FALL
+- LAND
+- SURPRISE
+- DEFEAT
+- RESPAWN
+- CELEBRATE
+- HOLD_FLOWER
+- CINEMATIC
+
+Supported Bubu states:
+
+- IDLE
+- BLINK
+- LOOK
+- WALK
+- RUN
+- JUMP
+- FALL
+- WAVE
+- LAUGH
+- TEARS
+- CINEMATIC
+
+Shared interaction states:
+
+- HUG
+- KISS
+- CUDDLE
+- GIFT
+
+Recommended priority:
+
+1. Scripted cinematic interactions
+2. Defeat and respawn
+3. Special one-shot reactions
+4. Landing
+5. Double jump
+6. Airborne movement
+7. Running
+8. Walking
+9. Idle and blinking
+
+Do not restart the same animation every update tick.
+
+Only transition when the character state changes.
+
+Use proper completion events for one-shot animations.
+
+Remove temporary listeners when no longer required.
+
+Prevent an idle animation from interrupting a jump.
+
+Prevent movement animations from overriding death states.
+
+Prevent a cinematic animation from being interrupted by
+normal input processing.
+
+============================================================
+14. IDLE ANIMATION AND BLINKING
+============================================================
+
+Dudu and Bubu should feel alive even when standing still.
+
+Use frames 0 and 1 for subtle idle variation.
+
+Use frame 2 for blinking.
+
+Use frame 3 for looking around.
+
+Implement natural blinking at irregular intervals.
+
+Suggested timing:
+
+- Blink every 2.5–5 seconds
+- Blink duration approximately 90–150 milliseconds
+- Occasionally perform a second quick blink
+- Look around after several seconds without movement
+
+Use the supplied idle animation as the starting point.
+
+Adjust its timing if necessary to avoid repetitive mechanical
+blinking.
+
+Do not force closed eyes on every short idle cycle.
+
+Add extremely subtle breathing movement when appropriate.
+
+Keep the feet anchored to the ground.
+
+Avoid obvious whole-body stretching.
+
+Idle animations must stop immediately when movement starts.
+
+============================================================
+15. WALKING AND RUNNING
+============================================================
+
+Use frames:
+
+4, 5, 6, 7
+
+WALK:
+
+- Approximately 6 FPS as the starting value
+- Gentle rhythm
+- Small natural body movement
+
+RUN:
+
+- Approximately 11 FPS as the starting value
+- Faster rhythm
+- More energetic movement
+
+Synchronize animation playback speed with actual horizontal
+movement velocity.
+
+Use slower playback near walking speed.
+
+Use faster playback near maximum running speed.
+
+Avoid extreme playback rates.
+
+Do not play running animation while Dudu is stationary against
+a wall.
+
+Prevent obvious foot sliding as much as possible using the
+available supplied poses.
+
+When moving right:
+
+sprite.setFlipX(false);
+
+When moving left:
+
+sprite.setFlipX(true);
+
+Preserve the original facing direction of the supplied artwork.
+
+Do not flip the physics body.
+
+Do not change facing direction repeatedly near zero velocity.
+
+Use the last meaningful movement direction when stopping.
+
+Add small dust particles behind the feet when running on
+appropriate surfaces.
+
+============================================================
+16. JUMP AND DOUBLE JUMP
+============================================================
+
+Use physics-driven animation selection.
+
+Do not play the complete jump animation at a fixed speed
+regardless of the actual jump duration.
+
+Use the following frame logic.
+
+FRAME 8 — ANTICIPATION
+
+Very brief crouch during jump initiation when appropriate.
+
+Never delay the actual jump input.
+
+FRAME 9 — ASCENDING
+
+Display while vertical velocity is significantly negative.
+
+FRAME 10 — APEX
+
+Display near the highest point of the jump.
+
+FRAME 11 — DESCENDING
+
+Display while vertical velocity is positive.
+
+FRAME 8 — LANDING
+
+Display briefly upon contact with the ground.
+
+Return to idle or locomotion immediately afterward.
+
+Recommended initial thresholds:
+
+velocityY < -80:
+Ascending.
+
+velocityY between -80 and 80:
+Apex.
+
+velocityY > 80:
+Descending.
+
+Tune these thresholds according to the current gravity and
+jump configuration.
+
+DOUBLE JUMP:
+
+- Reuse frames 9 and 10.
+- Trigger a small heart particle burst.
+- Add a soft magical sound.
+- Briefly emphasize the upward movement.
+- Return to normal airborne state.
+
+Do not rotate the entire character 360 degrees.
+
+Do not introduce exaggerated stretching.
+
+Preserve existing:
+
+- Coyote time
+- Jump buffering
+- Variable jump height
+- Double jump availability
+- Air control
+- Maximum falling velocity
+
+============================================================
+17. LANDING FEEDBACK
+============================================================
+
+Detect the transition from airborne to grounded state.
+
+Use frame 8 briefly for landing compression.
+
+For normal landing:
+
+- Approximately 60–90 ms compression.
+- Small dust particles.
+- Gentle sound.
+
+For hard landing:
+
+- Slightly stronger compression.
+- Approximately 100–130 ms recovery.
+- Larger dust burst.
+- Optional subtle camera feedback.
+
+Do not lock movement during landing.
+
+Allow immediate consecutive jumps.
+
+Respect jump buffering.
+
+The collision body must remain stable throughout visual
+landing feedback.
+
+============================================================
+18. DEATH AND RESPAWN INTEGRATION
+============================================================
+
+Use the supplied Dudu expression frames.
+
+Frame 12:
+Surprised.
+
+Frame 13:
+Dizzy sitting / defeat.
+
+Suggested sequence:
+
+0–120 ms:
+Dudu becomes surprised.
+
+120–400 ms:
+Display the dizzy defeat pose.
+
+400–650 ms:
+Small soft particle burst and transition.
+
+650–900 ms:
+Respawn at the latest checkpoint.
+
+Return to the appropriate idle or movement animation.
+
+Preserve unlimited retries.
+
+Do not introduce a permanent game-over screen.
+
+Keep the existing death statistics system.
+
+Increment death counters exactly once per genuine death.
+
+Prevent duplicated death triggers during collision callbacks.
+
+Do not count:
+
+- Manual checkpoint restart
+- Manual level restart
+- Scene reset
+- Loading saved progress
+- Cinematic transitions
+
+Restore the correct sprite visibility and origin after respawn.
+
+Reset visual offsets, alpha, scale, rotation and temporary
+animation locks.
+
+Dudu must never remain invisible or frozen after respawning.
+
+============================================================
+19. BUBU MESSAGES AFTER REPEATED DEATHS
+============================================================
+
+Integrate the supplied Bubu sprite expressions into the
+existing checkpoint death-message system.
+
+Keep the previously specified milestone messages.
+
+3 DEATHS
+
+"Come on, baby! ❤️"
+
+Use Bubu's waving frames 12 and 13.
+
+5 DEATHS
+
+"I'm still waiting for you..."
+
+Use Bubu's idle and looking-around frames.
+
+10 DEATHS
+
+"Do you need a little help? 🥺"
+
+Use Bubu's concerned neutral expression.
+Use frame 15 briefly if visually appropriate.
+
+15 DEATHS
+
+"Maybe I should come rescue you instead."
+
+Use Bubu's smiling or laughing frame 14.
+
+20 DEATHS
+
+"I love you, but please hurry up. 😂"
+
+Use Bubu's laughing frame 14.
+
+30 DEATHS
+
+"At this point, I'm getting hungry."
+
+Use Bubu's idle frame and an optional separate strawberry icon.
+
+40 DEATHS
+
+"Dudu... are you sightseeing?"
+
+Use Bubu's looking-around frame 3.
+
+50 DEATHS
+
+"Should I just send you my location?"
+
+Use Bubu's waving frames.
+
+75 DEATHS
+
+"I could have walked home by now."
+
+Use Bubu's idle and looking-around frames.
+
+100 DEATHS
+
+"You're lucky you're cute."
+
+Use Bubu's happy frame 14 followed by a gentle idle animation.
+
+Preserve Albanian translations.
+
+MESSAGE UI:
+
+- Small animated Bubu portrait
+- Warm cream speech bubble
+- Strawberry-pink accents
+- Rounded chocolate outline
+- Friendly rounded typography
+- Small notification sound
+- Gentle entrance animation
+
+Use actual supplied Bubu frames for the portrait.
+
+If the small portrait is difficult to read, use a non-destructive
+camera crop or clipping mask focused on Bubu's head.
+
+Do not redraw her face.
+
+Messages must not pause gameplay.
+
+Do not obstruct critical platforming areas.
+
+Do not overlap multiple messages.
+
+Keep existing milestone tracking and checkpoint reset behavior.
+
+============================================================
+20. MAIN MENU CHARACTER INTEGRATION
+============================================================
+
+Preserve the existing romantic nighttime main menu environment.
+
+Keep existing:
+
+- Moon
+- Stars
+- Night sky
+- Lake
+- Lantern
+- Village lights
+- Fireflies
+- Game logo
+- Menu actions
+- Music
+- Environmental animations
+
+Replace existing menu character artwork with Together.png.
+
+Use the supplied cuddle sequence:
+
+Frames:
+
+8, 9, 10, 11, 10, 9
+
+Use slow comfortable playback.
+
+Starting playback rate:
+
+2 FPS.
+
+Keep the couple prominently visible on the right side of the
+desktop menu.
+
+Preserve the affectionate character composition.
+
+Add subtle environmental integration:
+
+- Soft contact shadow beneath the characters
+- Gentle lantern lighting in the surrounding environment
+- Small nearby fireflies
+- Occasional floating hearts
+
+Keep the supplied characters' original colors.
+
+Do not paint strong lighting overlays directly onto their faces.
+
+Do not cover Dudu or Bubu with interface panels.
+
+On smaller mobile displays, adapt the composition to maintain
+the visibility of both the menu and the characters.
+
+============================================================
+21. LOADING SCREEN
+============================================================
+
+Integrate Dudu's running animation into the loading screen
+once the Dudu texture is available.
+
+Use:
+
+Dudu.run
+
+Display small floating hearts behind him.
+
+Keep the actual loading progress indicator.
+
+Use the existing warm, vibrant illustrated design system.
+
+Avoid blocking the loading process while waiting for decorative
+animation assets.
+
+If necessary, preload Dudu.png in an initial boot stage and
+then use it during the remaining asset loading sequence.
+
+============================================================
+22. GAMEPLAY HUD AND WORLD MAP
+============================================================
+
+HUD PROGRESS INDICATOR:
+
+Replace any generic player marker with Dudu's supplied artwork.
+
+Use Dudu's neutral or smiling frame.
+
+Crop non-destructively to a recognizable head portrait when
+necessary.
+
+At the destination, use Bubu's supplied portrait or the
+existing illustrated heart destination icon.
+
+Keep the HUD small and readable.
+
+WORLD MAP:
+
+Use Dudu's idle animation at his current location.
+
+Use Dudu's walking animation when traveling between unlocked
+locations.
+
+Use Bubu's waving animation near the final destination.
+
+After full story completion, display Together.cuddle at the
+final location when appropriate.
+
+Do not display generic bear icons if the supplied artwork can
+be used instead.
+
+Keep all level progression and unlocking logic intact.
+
+============================================================
+23. OPENING CINEMATIC
+============================================================
+
+Integrate supplied assets into the existing opening cinematic.
+
+PICNIC:
+
+Use appropriate supplied idle frames or Together.cuddle.
+
+Bubu can briefly laugh using frame 14.
+
+Dudu can become surprised using frame 12.
+
+FLOWER COLLECTION:
+
+Use Dudu frame 15.
+
+Dudu should appear holding the supplied flower.
+
+MAGICAL WIND:
+
+Use Bubu's supplied airborne frames.
+
+Keep any umbrella as a separate environmental prop.
+
+Animate the umbrella and Bubu together using a shared
+cinematic container or coordinated movement.
+
+DUDU REACTION:
+
+Use frame 12.
+
+Then transition to running frames 4–7.
+
+Preserve existing dialogue:
+
+"Duduuuu!"
+
+"Wait for me, Bubu!"
+
+"I'm coming!"
+
+Preserve the skip functionality.
+
+Do not create unrelated replacement character artwork for
+cinematic scenes.
+
+============================================================
+24. LEVEL-SPECIFIC CHARACTER INTEGRATION
+============================================================
+
+Integrate the new character system into every existing level.
+
+LEVEL 1 — THE FIRST STEP
+
+Use:
+
+- Idle
+- Walking
+- Running
+- Jumping
+- Landing
+- Surprise
+- Celebration
+
+LEVEL 2 — HONEY TROUBLE
+
+Use:
+
+- Running
+- Jumping
+- Surprise
+- Defeat
+
+Add appropriate dust or honey particles separately.
+
+LEVEL 3 — TRUST NOTHING
+
+Use Dudu's surprise frame when humorous traps activate.
+
+When Dudu looks toward the player, briefly use the appropriate
+front-facing expression.
+
+LEVEL 4 — FROZEN HEARTS
+
+Use frame 8 or an appropriate grounded pose while sliding.
+
+Implement subtle shivering using small visual offsets.
+
+Do not deform Dudu's face.
+
+LEVEL 5 — WHERE ARE YOU, BUBU?
+
+Use Dudu's looking-around frame.
+
+Use subtle idle animation while discovering Bubu's note.
+
+LEVEL 6 — THE LAST JUMP
+
+Use Bubu.wave when she appears in the distance.
+
+Use Dudu's celebration or surprise expression when approaching
+the final section.
+
+LEVEL 7 — FINALLY TOGETHER
+
+Use:
+
+- Dudu.walk
+- Dudu.run
+- Bubu.wave
+- Bubu.run
+- Together.hug
+- Together.gift
+- Together.kiss
+- Together.cuddle
+
+Ensure character integration works consistently across all
+currently implemented levels.
+
+Do not unnecessarily modify level geometry or difficulty.
+
+============================================================
+25. FINAL REUNION CINEMATIC
+============================================================
+
+This is the most important shared character interaction.
+
+Implement a smooth, emotionally meaningful sequence.
+
+STEP 1 — DISCOVERY
+
+Dudu enters the final garden.
+
+Bubu is visible in the distance.
+
+Bubu starts waving.
+
+Use:
+
+Bubu.wave
+
+Dialogue:
+
+"DUDU!"
+
+Dudu becomes surprised.
+
+Use:
+
+Dudu frame 12.
+
+Dialogue:
+
+"BUBU!"
+
+STEP 2 — RUNNING TOWARD EACH OTHER
+
+Dudu runs toward Bubu.
+
+Bubu runs toward Dudu.
+
+Use their supplied running frames.
+
+Flip Bubu horizontally when appropriate.
+
+The camera moves closer.
+
+Ensure they approach at believable speeds.
+
+STEP 3 — HUG
+
+When the two characters reach the reunion point:
+
+- Stop individual movement.
+- Align both ground anchors.
+- Switch to Together.png.
+- Play Together.hug.
+
+Suggested sequence:
+
+0, 1, 2, 3
+
+Suggested playback:
+
+4–5 FPS.
+
+Hold the final hug pose briefly.
+
+Add small heart particles.
+
+STEP 4 — FLOWER
+
+Play:
+
+Together.gift
+
+Frames:
+
+12, 13, 14, 15
+
+Allow enough time for the player to understand the interaction.
+
+Hold the flower presentation at the end.
+
+STEP 5 — KISS
+
+Play:
+
+Together.kiss
+
+Frames:
+
+4, 5, 6, 7, 6, 5
+
+Add a soft kiss sound.
+
+Create a small pink heart particle effect.
+
+STEP 6 — NIGHTTIME TRANSITION
+
+Preserve the existing sunset-to-night transition.
+
+Move the cinematic composition toward the lake.
+
+Use a brief cinematic transition if necessary to avoid an
+unnatural direct pose change.
+
+STEP 7 — CUDDLE
+
+Play:
+
+Together.cuddle
+
+Frames:
+
+8, 9, 10, 11, 10, 9
+
+Loop slowly.
+
+Keep both characters visible.
+
+Maintain the moon, lake, lantern and village lights.
+
+Preserve the final text:
+
+"I crossed forests."
+
+"I climbed mountains."
+
+"I fell more times than I can remember."
+
+"But I would do it all again."
+
+"I would go through every level,
+in every world,
+just to find you."
+
+Maintain the Albanian localization.
+
+Do not rush the ending.
+
+============================================================
+26. FINAL STATISTICS CHARACTER REACTIONS
+============================================================
+
+Preserve the existing final statistics system.
+
+Title:
+
+YOUR JOURNEY FOR LOVE
+
+Keep all statistics connected to actual gameplay data.
+
+Use the supplied character sprites to create reactions.
+
+HEARTS COLLECTED:
+
+Play Together.hug.
+
+TIMES YOU FELL:
+
+Show Dudu's surprised or dizzy expression.
+
+Show Bubu's laughing expression.
+
+TOTAL JUMPS:
+
+Use a small, controlled Dudu celebration.
+
+WORLDS CROSSED:
+
+Use Dudu's celebration frame.
+
+MEMORIES DISCOVERED:
+
+Play Together.cuddle.
+
+BUBU MESSAGES RECEIVED:
+
+Play Bubu.wave.
+
+After all statistics have been revealed, transition to the
+shared cuddle animation.
+
+Display:
+
+"Times I thought about giving up: 0"
+
+Wait approximately two seconds.
+
+Display:
+
+"Because it was you. ❤️"
+
+Play Together.kiss.
+
+Return to Together.cuddle.
+
+Keep the existing final screen actions functional.
+
+Do not duplicate gameplay statistics when the ending is replayed.
+
+============================================================
+27. VISUAL EFFECTS AND CHARACTER INTEGRATION
+============================================================
+
+Add subtle effects that help the supplied character artwork
+feel naturally integrated into the environment.
+
+GROUND SHADOW:
+
+Create a soft elliptical shadow beneath the character.
+
+The shadow should:
+
+- Follow the corresponding ground surface
+- Become smaller and lighter during jumps
+- Remain aligned with the supporting platform
+- Disappear when no valid ground is nearby
+- Never appear floating in empty space
+
+RUNNING:
+
+- Small dust particles
+- Surface-dependent effects
+
+JUMP:
+
+- Small dust burst at takeoff
+
+DOUBLE JUMP:
+
+- Pink heart particle burst
+
+HEART COLLECTION:
+
+- Small sparkles
+- Gentle pink particles
+
+LANDING:
+
+- Subtle dust effect
+- Appropriate sound
+
+CELEBRATION:
+
+- Small floating hearts
+- Optional flower petals
+
+HUG AND KISS:
+
+- Gentle pink hearts
+- Warm atmospheric particles
+
+All visual effects must be separate from the supplied character
+textures.
+
+Never permanently modify the original artwork.
+
+Avoid excessive glow, large particle explosions and visual
+clutter.
+
+============================================================
+28. TEXTURE QUALITY
+============================================================
+
+Preserve the supplied soft 2.5D appearance.
+
+Use appropriate smooth texture filtering for these illustrated
+assets.
+
+These are not pixel-art sprites.
+
+Avoid nearest-neighbor pixelation.
+
+For Phaser, prefer linear filtering for the supplied character
+textures where compatible.
+
+Avoid enabling global pixelArt rendering for these sprites.
+
+Ensure transparent edges remain clean.
+
+Prevent:
+
+- White outlines caused by incorrect alpha handling
+- Black rectangular backgrounds
+- Cropped ears
+- Cropped feet
+- Texture bleeding
+- Incorrect frame boundaries
+- Blurry repeated resizing
+- Incorrect UV coordinates
+- Unintended color tint
+- Double-rendered sprites
+
+Preserve the original PNG files.
+
+Use non-destructive display scaling.
+
+For large menu illustrations, avoid excessive enlargement beyond
+the resolution supported by the supplied frames.
+
+Use a separate higher-resolution supplied illustration if one
+already exists and is explicitly designated for that scene.
+
+============================================================
+29. UNSUPPORTED ANIMATIONS
+============================================================
+
+The uploaded sprite package contains 48 individual poses.
+
+Do not assume that it contains dedicated frame sequences for
+every possible action.
+
+For actions without dedicated frames:
+
+- Select the closest appropriate supplied pose.
+- Use subtle articulated or positional animation where possible.
+- Use environmental props separately.
+- Preserve the original artwork.
+- Keep any visual movement restrained.
+- Document the missing dedicated animation.
+
+Do not fabricate frame indices outside the available range.
+
+Do not access frame 16 or higher.
+
+Do not replace missing animations with generic drawings.
+
+Do not claim that a dedicated animation exists when it has
+only been approximated using an existing pose.
+
+Keep the architecture ready for additional sprite sheets
+in the future.
+
+============================================================
+30. CENTRALIZED CHARACTER CONFIGURATION
+============================================================
+
+Create a centralized character configuration.
+
+Store:
+
+- Texture keys
+- Frame dimensions
+- Origins
+- Gameplay scales
+- Menu scales
+- Dialogue scales
+- Cinematic scales
+- Collision dimensions
+- Collision offsets
+- Animation keys
+- Frame mappings
+- Playback rates
+- Blink timing
+- Direction settings
+- Ground alignment offsets
+- Optional per-frame corrections
+
+Example configuration:
+
+export const CHARACTER_CONFIG = {
+  frameWidth: 320,
+  frameHeight: 320,
+
+  origin: {
+    x: 0.5,
+    y: 308 / 320
+  },
+
+  dudu: {
+    texture: "Dudu",
+    gameplayScale: 0.28,
+    walkFPS: 6,
+    runFPS: 11
+  },
+
+  bubu: {
+    texture: "Bubu",
+    gameplayScale: 0.27,
+    walkFPS: 6,
+    runFPS: 11
+  },
+
+  together: {
+    texture: "Together",
+    cuddleFPS: 2,
+    hugFPS: 5,
+    kissFPS: 5,
+    giftFPS: 4
+  }
+};
+
+Treat numerical values as initial settings.
+
+Calibrate the final configuration against the actual rendered
+game.
+
+Avoid scattering hardcoded frame numbers throughout unrelated
+game scenes.
+
+============================================================
+31. SPRITE PREVIEW AND DEBUGGING TOOL
+============================================================
+
+Create a development-only Character Preview tool.
+
+Keep it disabled by default in production.
+
+Allow activation through an existing debug mechanism or a
+development-only shortcut such as F8.
+
+The preview should allow inspection of:
+
+- Dudu
+- Bubu
+- Together
+
+Include:
+
+- Animation selector
+- Play
+- Pause
+- Restart
+- Previous frame
+- Next frame
+- Frame index
+- FPS adjustment
+- Scale adjustment
+- Horizontal flip
+- Ground baseline toggle
+- Physics hitbox toggle
+- Transparent checkerboard background
+- Light background
+- Dark background
+- Gameplay-size preview
+
+Allow developers to inspect every frame from 0 through 15.
+
+Show the actual supplied textures.
+
+Do not modify saved progression while using this tool.
+
+Do not expose debug controls during normal gameplay.
+
+This tool should help verify character alignment and facilitate
+future animation updates.
+
+============================================================
+32. PERFORMANCE REQUIREMENTS
+============================================================
+
+Maintain smooth gameplay on desktop and mobile devices.
+
+Target 60 FPS on capable hardware.
+
+Load each sprite sheet once.
+
+Reuse cached textures.
+
+Reuse globally registered animations.
+
+Do not create new textures every frame.
+
+Do not repeatedly decode individual PNG files.
+
+Do not recreate character objects on every state change.
+
+Avoid React re-renders during individual animation frames.
+
+Clean up:
+
+- Animation completion callbacks
+- Scene listeners
+- Timers
+- Tweens
+- Particle emitters
+- Temporary cinematic sprites
+
+Prevent memory leaks during:
+
+- Level restarts
+- Repeated deaths
+- Main menu transitions
+- Ending replays
+- Character preview usage
+
+Do not increase loading time unnecessarily.
+
+============================================================
+33. PRESERVE EXISTING FEATURES
+============================================================
+
+This integration must preserve all existing working features,
+including:
+
+- Game architecture
+- Existing level designs
+- Existing platform positions
+- Existing traps
+- Collision detection
+- Player movement
+- Coyote time
+- Jump buffering
+- Double jump
+- Moving platforms
+- Checkpoints
+- Respawning
+- Heart collection
+- Golden hearts
+- Memories
+- Bubu messages
+- Statistics tracking
+- Save system
+- LocalStorage data
+- Language settings
+- Albanian translations
+- English translations
+- Audio system
+- Existing music
+- Touch controls
+- Keyboard controls
+- Fullscreen
+- Responsive scaling
+- Main menu
+- World map
+- Ending cinematic
+- Settings
+- Pause functionality
+
+Do not reset existing player progress.
+
+Do not change save formats unnecessarily.
+
+Do not replace the established vibrant visual design.
+
+Do not redesign unrelated interface components.
+
+Only modify surrounding systems when necessary to correctly
+integrate the supplied character artwork.
+
+============================================================
+34. REQUIRED TESTING
+============================================================
+
+After implementation, verify:
+
+ASSET TESTS
+
+- All three sprite sheets load successfully.
+- Each texture contains exactly 16 valid frames.
+- All animation frame indices are valid.
+- PNG transparency is preserved.
+- No complete sprite sheet appears as a single character.
+- No missing-texture placeholders appear.
+- No old character artwork remains visible.
+
+ANIMATION TESTS
+
+- Dudu idle animation works.
+- Dudu blinks naturally.
+- Dudu walks correctly.
+- Dudu runs correctly.
+- Direction flipping works.
+- Jump poses reflect vertical velocity.
+- Double jump works.
+- Landing works.
+- Surprise works.
+- Defeat works.
+- Respawning restores normal animation.
+- Bubu waving works.
+- Bubu laughing works.
+- Bubu emotional expression works.
+- Together hug works.
+- Together kiss works.
+- Together cuddle works.
+- Together flower gift works.
+
+PHYSICS TESTS
+
+- Dudu stands correctly on platforms.
+- Dudu does not float.
+- Dudu does not sink into platforms.
+- Changing animation does not resize the physics body.
+- Flipping horizontally does not shift the collider.
+- Jump heights remain consistent.
+- Moving platform behavior remains correct.
+- Hazard collisions remain fair.
+
+GAMEPLAY TESTS
+
+- All existing levels remain playable.
+- Checkpoints remain functional.
+- Death counters increment exactly once.
+- Bubu messages use supplied portraits.
+- Main menu displays the supplied characters.
+- World map displays the supplied characters.
+- Ending cinematic uses Together.png.
+- Statistics screen uses supplied character reactions.
+- Existing progression survives a page refresh.
+
+RESPONSIVE TESTS
+
+Inspect at representative viewport sizes:
+
+- 1920 × 1080
+- 1440 × 900
+- 1366 × 768
+- 1280 × 720
+- 1024 × 768
+- 844 × 390
+- 740 × 360
+
+Confirm:
+
+- Character proportions remain correct.
+- Transparent edges remain clean.
+- Mobile controls do not cover the player.
+- Characters remain recognizable.
+- Main menu artwork remains visible.
+- Shared interactions remain correctly positioned.
+
+Run available:
+
+- TypeScript checks
+- Production build
+- Automated tests
+- Runtime tests
+- Browser screenshot inspections
+
+Fix discovered errors before reporting completion.
+
+Do not claim runtime or visual testing that was not performed.
+
+============================================================
+35. IMPLEMENTATION PRIORITY
+============================================================
+
+Proceed in the following order:
+
+PHASE 1
+
+Inspect the existing project and uploaded assets.
+
+PHASE 2
+
+Import the supplied textures and animation configuration.
+
+PHASE 3
+
+Replace existing gameplay character rendering.
+
+PHASE 4
+
+Integrate the animation state machine and stable physics body.
+
+PHASE 5
+
+Integrate Bubu portraits and character reactions.
+
+PHASE 6
+
+Integrate the main menu, loading screen and world map.
+
+PHASE 7
+
+Integrate the opening and ending cinematics.
+
+PHASE 8
+
+Integrate shared character animations and final statistics.
+
+PHASE 9
+
+Create the development-only sprite preview.
+
+PHASE 10
+
+Perform visual verification, gameplay testing, responsive
+testing and performance optimization.
+
+Proceed through all phases within the available execution
+budget.
+
+Maintain a working application throughout implementation.
+
+Do not stop after creating the asset loader.
+
+Do not stop after displaying Dudu on one level.
+
+The supplied assets must be integrated consistently throughout
+the complete existing game.
+
+============================================================
+36. FINAL IMPLEMENTATION REPORT
+============================================================
+
+After completing the implementation, provide a concise report.
+
+Include:
+
+1. Files inspected.
+2. Files created.
+3. Files modified.
+4. Uploaded assets successfully loaded.
+5. Actual texture dimensions.
+6. Registered animations.
+7. Character scales.
+8. Physics body dimensions.
+9. Ground alignment configuration.
+10. Gameplay integration status.
+11. Main menu integration status.
+12. Bubu message integration status.
+13. Cinematic integration status.
+14. Statistics integration status.
+15. Sprite preview access instructions.
+16. Build results.
+17. Runtime test results.
+18. Visual verification results.
+19. Remaining limitations.
+20. Additional dedicated frames recommended for future
+    animation improvements.
+
+Clearly distinguish implemented functionality from untested
+functionality.
+
+============================================================
+37. FINAL DIRECTIVE
+============================================================
+
+The supplied Dudu, Bubu and Together sprite sheets are the
+final character artwork for this integration.
+
+Use them consistently throughout the entire game.
+
+The characters must match the uploaded sprite assets.
+
+Do not independently recreate them.
+
+Do not simplify them.
+
+Do not replace them with placeholders.
+
+Do not change unrelated game systems.
+
+Preserve the existing vibrant illustrated game world.
+
+Make Dudu and Bubu feel alive through careful animation timing,
+responsive movement, expressive reactions, appropriate scaling,
+ground alignment and seamless interaction sequences.
+
+The final result should feel like a polished, cohesive and
+professionally developed romantic adventure game.
+
+Begin inspecting the project and implementing the integration
+immediately.
+
+Do not respond with only a plan.
